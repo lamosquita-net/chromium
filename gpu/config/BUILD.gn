@@ -192,7 +192,10 @@ component("config") {
   }
   if (is_mac) {
     sources += [ "gpu_info_collector_mac.mm" ]
-    frameworks = [ "OpenGL.framework" ]
+    frameworks = [
+      "CoreGraphics.framework",  # FlyWeb B1d
+      "OpenGL.framework",
+    ]
   }
   if (is_ios) {
     sources += [ "gpu_info_collector_ios.mm" ]

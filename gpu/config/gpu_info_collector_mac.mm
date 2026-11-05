@@ -4,6 +4,7 @@
 
 #include "gpu/config/gpu_info_collector.h"
 
+#import <CoreGraphics/CoreGraphics.h>  // FlyWeb B1d
 #import <Metal/Metal.h>
 
 #include "base/metrics/histogram_macros.h"
@@ -83,6 +84,42 @@ bool IsLowPowerGpu(const GPUInfo::GPUDevice& gpu) {
 bool IsHighPerformanceGpu(const GPUInfo::GPUDevice& gpu) {
   return !gpu.IsSoftwareRenderer() && !IsLowPowerGpu(gpu);
 }
+
+// FlyWeb B1d: MacPro6,1 has two identical FirePro D500 and no low power GPU, so
+// both end up as kHighPerformance and Chrome renders everything on IOKit's
+// "active" GPU, which may not drive the screen. On macOS < 10.15 mark the GPU
+// of the main display as the "low power" (default) one: Chrome's compositor
+// then runs on the display GPU and, with EGLDualGPURendering (on by default on
+// Mac), WebGL contexts that prefer high performance run on the other card.
+void FlyWebSplitTwinGpus(GPUInfo* gpu_info) {
+  if (@available(macOS 10.15, *)) {
+    return;
+  }
+  if (gpu_info->gpu.gpu_preference != gl::GpuPreference::kHighPerformance) {
+    return;
+  }
+  for (auto& gpu : gpu_info->secondary_gpus) {
+    if (gpu.gpu_preference != gl::GpuPreference::kHighPerformance) {
+      return;
+    }
+  }
+  id<MTLDevice> display_device =
+      CGDirectDisplayCopyCurrentMetalDevice(CGMainDisplayID());
+  if (!display_device) {
+    return;
+  }
+  uint64_t display_id = display_device.registryID;
+  if (gpu_info->gpu.system_device_id == display_id) {
+    gpu_info->gpu.gpu_preference = gl::GpuPreference::kLowPower;
+    return;
+  }
+  for (auto& gpu : gpu_info->secondary_gpus) {
+    if (gpu.system_device_id == display_id) {
+      gpu.gpu_preference = gl::GpuPreference::kLowPower;
+      return;
+    }
+  }
+}
 }  // namespace
 
 bool CollectContextGraphicsInfo(GPUInfo* gpu_info) {
@@ -113,6 +150,7 @@ bool CollectBasicGraphicsInfo(GPUInfo* gpu_info) {
       else if (IsHighPerformanceGpu(gpu))
         gpu.gpu_preference = gl::GpuPreference::kHighPerformance;
     }
+    FlyWebSplitTwinGpus(gpu_info);  // FlyWeb B1d
   }
 
   return success;
