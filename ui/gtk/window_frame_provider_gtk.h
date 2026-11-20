@@ -5,9 +5,9 @@
 #ifndef UI_GTK_WINDOW_FRAME_PROVIDER_GTK_H_
 #define UI_GTK_WINDOW_FRAME_PROVIDER_GTK_H_
 
+#include <map>
 #include <optional>
 
-#include "base/containers/flat_map.h"
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/glib/scoped_gsignal.h"
 #include "ui/gfx/geometry/insets.h"
@@ -82,8 +82,9 @@ class WindowFrameProviderGtk : public ui::WindowFrameProvider {
   std::optional<gfx::Insets> top_area_padding_dip_;
   std::optional<gfx::Insets> top_area_border_dip_;
 
-  // Cached bitmaps and metrics.
-  base::flat_map<float, Asset> assets_;
+  // Cached bitmaps and metrics. A node-based map keeps references returned by
+  // GetOrCreateAsset() valid when other scales are added.
+  std::map<float, Asset> assets_;
 
   // These signals invalidate the cache on change.
   ScopedGSignal theme_name_signal_;
