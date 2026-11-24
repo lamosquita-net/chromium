@@ -91,6 +91,8 @@ bool IsHighPerformanceGpu(const GPUInfo::GPUDevice& gpu) {
 // of the main display as the "low power" (default) one: Chrome's compositor
 // then runs on the display GPU and, with EGLDualGPURendering (on by default on
 // Mac), WebGL contexts that prefer high performance run on the other card.
+bool g_flyweb_twin_gpus_split = false;
+
 void FlyWebSplitTwinGpus(GPUInfo* gpu_info) {
   if (@available(macOS 10.15, *)) {
     return;
@@ -111,16 +113,22 @@ void FlyWebSplitTwinGpus(GPUInfo* gpu_info) {
   uint64_t display_id = display_device.registryID;
   if (gpu_info->gpu.system_device_id == display_id) {
     gpu_info->gpu.gpu_preference = gl::GpuPreference::kLowPower;
+    g_flyweb_twin_gpus_split = !gpu_info->secondary_gpus.empty();
     return;
   }
   for (auto& gpu : gpu_info->secondary_gpus) {
     if (gpu.system_device_id == display_id) {
       gpu.gpu_preference = gl::GpuPreference::kLowPower;
+      g_flyweb_twin_gpus_split = true;
       return;
     }
   }
 }
 }  // namespace
+
+bool FlyWebTwinGpusSplit() {
+  return g_flyweb_twin_gpus_split;
+}
 
 bool CollectContextGraphicsInfo(GPUInfo* gpu_info) {
   DCHECK(gpu_info);

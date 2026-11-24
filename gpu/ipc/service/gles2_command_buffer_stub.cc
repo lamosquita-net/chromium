@@ -4,6 +4,8 @@
 
 #include "gpu/ipc/service/gles2_command_buffer_stub.h"
 
+#include <stdlib.h>  // FlyWeb E1: getenv
+
 #include <memory>
 #include <utility>
 
@@ -31,6 +33,7 @@
 #include "gpu/command_buffer/service/service_utils.h"
 #include "gpu/command_buffer/service/transfer_buffer_manager.h"
 #include "gpu/config/gpu_crash_keys.h"
+#include "gpu/config/gpu_info_collector.h"  // FlyWeb E1
 #include "gpu/ipc/service/gpu_channel.h"
 #include "gpu/ipc/service/gpu_channel_manager.h"
 #include "gpu/ipc/service/gpu_channel_manager_delegate.h"
@@ -155,6 +158,16 @@ gpu::ContextResult GLES2CommandBufferStub::Initialize(
     force_default_display = false;
   }
   gl::GpuPreference gpu_preference = attribs.gpu_preference;
+#if BUILDFLAG(IS_MAC)
+  // FlyWeb E1 (multihilo-multigpu.md §6): with two identical GPUs on macOS <
+  // 10.15 (MacPro6,1) every WebGL context goes to the second card, not only the
+  // ones that ask for "high-performance"; the compositor stays on the display
+  // GPU. FLYWEB_METAL_DISPLAY_GPU=1 turns it off (everything on the display GPU).
+  if (!force_default_display && IsWebGLContextType(attribs.context_type) &&
+      FlyWebTwinGpusSplit() && !getenv("FLYWEB_METAL_DISPLAY_GPU")) {
+    gpu_preference = gl::GpuPreference::kHighPerformance;
+  }
+#endif
   // If the user queries a low-power context, it's better to use whatever the
   // default GPU used by Chrome is, which may be different than the low-power
   // GPU determined by GLDisplayManager.

@@ -36,6 +36,12 @@ namespace gpu {
 // The subset each platform collects may be different.
 GPU_CONFIG_EXPORT bool CollectBasicGraphicsInfo(GPUInfo* gpu_info);
 
+#if BUILDFLAG(IS_MAC)
+// FlyWeb E1: true once CollectBasicGraphicsInfo has split two identical GPUs
+// (MacPro6,1, macOS < 10.15) into a display GPU and a second card.
+GPU_CONFIG_EXPORT bool FlyWebTwinGpusSplit();
+#endif
+
 // Similar to above, except it handles the case where the software renderer of
 // the platform is used.
 GPU_CONFIG_EXPORT bool CollectBasicGraphicsInfo(
