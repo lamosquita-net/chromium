@@ -78,7 +78,8 @@ void PageInfoBubbleViewBase::OnWidgetDestroying(views::Widget* widget) {
 
 void PageInfoBubbleViewBase::RenderFrameDeleted(
     content::RenderFrameHost* render_frame_host) {
-  if (render_frame_host->IsInPrimaryMainFrame()) {
+  if (render_frame_host->IsInPrimaryMainFrame() &&
+      !web_contents()->IsBeingDestroyed()) {
     GetWidget()->Close();
   }
 }
@@ -100,7 +101,10 @@ void PageInfoBubbleViewBase::DidChangeVisibleSecurityState() {
 }
 
 void PageInfoBubbleViewBase::WebContentsDestroyed() {
-  GetWidget()->Close();
+  Observe(nullptr);
+  if (views::Widget* widget = GetWidget()) {
+    widget->CloseNow();
+  }
 }
 
 BEGIN_METADATA(PageInfoBubbleViewBase)
