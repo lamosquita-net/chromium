@@ -5,8 +5,10 @@
 #include "chrome/browser/picture_in_picture/auto_picture_in_picture_tab_helper.h"
 
 #include "base/feature_list.h"
+#include "base/functional/bind.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/metrics/histogram_macros.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/time/clock.h"
 #include "base/time/default_tick_clock.h"
 #include "chrome/browser/browser_process.h"
@@ -468,7 +470,19 @@ void AutoPictureInPictureTabHelper::OnOcclusionStateChanged(
       }
       break;
     case OcclusionState::kVisible:
-      MaybeExitAutoPictureInPicture();
+      if (is_in_auto_picture_in_picture_) {
+        // Exit asynchronously so we don't close the picture-in-picture window
+        // while inside a visibility/occlusion observer notification (e.g. while
+        // a child dialog widget is in the middle of showing).
+        base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+            FROM_HERE,
+            base::BindOnce(
+                &AutoPictureInPictureTabHelper::
+                    MaybeExitAutoPictureInPictureIfTabIsActiveAndVisible,
+                weak_factory_.GetWeakPtr()));
+      } else {
+        MaybeExitAutoPictureInPicture();
+      }
       break;
     case OcclusionState::kHidden:
       // Don't make any changes for a hidden state. If we're already in autopip
@@ -641,6 +655,22 @@ void AutoPictureInPictureTabHelper::MaybeExitAutoPictureInPicture() {
   is_in_auto_picture_in_picture_ = false;
 
   PictureInPictureWindowManager::GetInstance()->ExitPictureInPicture();
+}
+
+// [FlyWeb 156] From M158, as upstream.
+void AutoPictureInPictureTabHelper::
+    MaybeExitAutoPictureInPictureIfTabIsActiveAndVisible() {
+  if (!is_in_auto_picture_in_picture_ || !IsTabActiveAndVisible()) {
+    return;
+  }
+  MaybeExitAutoPictureInPicture();
+}
+
+bool AutoPictureInPictureTabHelper::IsTabActiveAndVisible() const {
+  return tab_observer_helper_->IsTabActivated() &&
+         (!window_occlusion_helper_ ||
+          window_occlusion_helper_->GetOcclusionState() ==
+              OcclusionState::kVisible);
 }
 
 void AutoPictureInPictureTabHelper::MaybeStartOrStopObservers() {

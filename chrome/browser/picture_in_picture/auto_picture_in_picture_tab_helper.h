@@ -241,6 +241,11 @@ class AutoPictureInPictureTabHelper
 
   void MaybeExitAutoPictureInPicture();
 
+  // [FlyWeb 156] From M158 (needed by the deferred exit below).
+  void MaybeExitAutoPictureInPictureIfTabIsActiveAndVisible();
+
+  bool IsTabActiveAndVisible() const;
+
   void MaybeStartOrStopObservers();
 
   bool IsEligibleForAutoPictureInPicture(bool should_record_blocking_metrics);
@@ -489,6 +494,10 @@ class AutoPictureInPictureTabHelper
   // is invalidated during calls to `StopAndResetAsyncTasks`.
   base::WeakPtrFactory<AutoPictureInPictureTabHelper> async_tasks_weak_factory_{
       this};
+
+  // [FlyWeb 156] From M158: for tasks that must not be cancelled by
+  // `StopAndResetAsyncTasks`, such as the deferred auto-PiP exit.
+  base::WeakPtrFactory<AutoPictureInPictureTabHelper> weak_factory_{this};
 
   WEB_CONTENTS_USER_DATA_KEY_DECL();
 };
