@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "base/functional/bind.h"
+#include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/platform/scheduler/test/renderer_scheduler_test_support.h"
@@ -28,17 +29,22 @@
 #include "third_party/blink/renderer/modules/peerconnection/mock_rtc_peer_connection_handler_platform.h"
 #include "third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.h"
 #include "third_party/blink/renderer/modules/peerconnection/rtc_peer_connection_handler.h"
+#include "third_party/blink/renderer/modules/peerconnection/rtc_rtp_script_transform.h"
+#include "third_party/blink/renderer/modules/peerconnection/rtc_rtp_script_transformer.h"
 #include "third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender_encoded_source.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_vector.h"
 #include "third_party/blink/renderer/platform/heap/cross_thread_handle.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/heap/member.h"
+#include "third_party/blink/renderer/platform/heap/persistent.h"
+#include "third_party/blink/renderer/platform/heap/thread_state.h"
 #include "third_party/blink/renderer/platform/peerconnection/rtc_encoded_audio_stream_transformer.h"
 #include "third_party/blink/renderer/platform/peerconnection/rtc_encoded_video_stream_transformer.h"
 #include "third_party/blink/renderer/platform/peerconnection/rtc_rtp_sender_platform.h"
 #include "third_party/blink/renderer/platform/peerconnection/rtc_stats.h"
 #include "third_party/blink/renderer/platform/peerconnection/rtc_void_request.h"
 #include "third_party/blink/renderer/platform/testing/task_environment.h"
+#include "third_party/blink/renderer/platform/testing/unit_test_helpers.h"
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
 #include "third_party/webrtc/api/dtls_transport_interface.h"
@@ -60,6 +66,11 @@ class FakeRTCRtpSenderPlatform : public RTCRtpSenderPlatform {
         video_transformer_(std::make_unique<RTCEncodedVideoStreamTransformer>(
             blink::scheduler::GetSingleThreadTaskRunnerForTesting(),
             /*metronome=*/nullptr)) {}
+  FakeRTCRtpSenderPlatform(
+      RTCEncodedAudioStreamTransformer* external_audio_transformer,
+      RTCEncodedVideoStreamTransformer* external_video_transformer)
+      : external_audio_transformer_(external_audio_transformer),
+        external_video_transformer_(external_video_transformer) {}
   ~FakeRTCRtpSenderPlatform() override = default;
 
   std::unique_ptr<RTCRtpSenderPlatform> ShallowCopy() const override {
@@ -98,11 +109,13 @@ class FakeRTCRtpSenderPlatform : public RTCRtpSenderPlatform {
   void SetStreams(const Vector<String>& stream_ids) override {}
   RTCEncodedAudioStreamTransformer* GetEncodedAudioStreamTransformer()
       const override {
-    return audio_transformer_.get();
+    return external_audio_transformer_ ? external_audio_transformer_.get()
+                                       : audio_transformer_.get();
   }
   RTCEncodedVideoStreamTransformer* GetEncodedVideoStreamTransformer()
       const override {
-    return video_transformer_.get();
+    return external_video_transformer_ ? external_video_transformer_.get()
+                                       : video_transformer_.get();
   }
 
   scoped_refptr<webrtc::EncodedVideoFrameInjectorInterface>
@@ -123,6 +136,10 @@ class FakeRTCRtpSenderPlatform : public RTCRtpSenderPlatform {
  private:
   std::unique_ptr<RTCEncodedAudioStreamTransformer> audio_transformer_;
   std::unique_ptr<RTCEncodedVideoStreamTransformer> video_transformer_;
+  raw_ptr<RTCEncodedAudioStreamTransformer> external_audio_transformer_ =
+      nullptr;
+  raw_ptr<RTCEncodedVideoStreamTransformer> external_video_transformer_ =
+      nullptr;
 };
 
 // Simulates a native layer that successfully returns an active encoding.
@@ -484,6 +501,68 @@ TEST_F(RTCRtpSenderEncodedSourceTest,
   ASSERT_TRUE(exception);
   EXPECT_EQ(exception->name(), "OperationError");
   EXPECT_EQ(exception->message(), "Failed to create injector");
+}
+
+// [FlyWeb 156] The M159 RTCRtpSenderTransformTest fixture (short-circuit tests)
+// does not exist in 156; this minimal parameterized fixture provides what the
+// regression test below uses.
+class RTCRtpSenderTransformTest
+    : public RTCRtpSenderTest,
+      public testing::WithParamInterface<const char*> {
+ protected:
+  bool IsAudio() const { return String(GetParam()) == "audio"; }
+};
+
+INSTANTIATE_TEST_SUITE_P(All,
+                         RTCRtpSenderTransformTest,
+                         testing::Values("audio", "video"));
+
+// Regression test for crbug.com/589815784: destroying the transform's execution
+// context must reset the transformer callback even if the Blink RTCRtpSender
+// wrapper has already been garbage collected while the underlying stream
+// transformer is still alive.
+TEST_P(RTCRtpSenderTransformTest,
+       DisconnectCallbackResetsTransformerAfterSenderGC) {
+  V8TestingScope scope;
+  RTCPeerConnection* pc = CreatePC(scope);
+  ASSERT_TRUE(pc);
+
+  auto task_runner = blink::scheduler::GetSingleThreadTaskRunnerForTesting();
+  RTCEncodedAudioStreamTransformer audio_transformer(task_runner);
+  RTCEncodedVideoStreamTransformer video_transformer(task_runner,
+                                                     /*metronome=*/nullptr);
+  auto platform = std::make_unique<FakeRTCRtpSenderPlatform>(
+      &audio_transformer, &video_transformer);
+  WeakPersistent<RTCRtpSender> weak_sender;
+  Persistent<RTCRtpScriptTransform> transform =
+      MakeGarbageCollected<RTCRtpScriptTransform>();
+  Persistent<RTCRtpScriptTransformer> script_transformer =
+      MakeGarbageCollected<RTCRtpScriptTransformer>(
+          scope.GetScriptState(), CustomEventMessage(), task_runner,
+          MakeCrossThreadWeakHandle(transform.Get()));
+  transform->SetRtpTransformer(
+      MakeCrossThreadWeakHandle(script_transformer.Get()), task_runner);
+
+  {
+    auto* sender = MakeGarbageCollected<RTCRtpSender>(
+        pc, std::move(platform), GetParam(), /*track=*/nullptr,
+        MediaStreamVector(), /*require_encoded_insertable_streams=*/true,
+        task_runner);
+    weak_sender = sender;
+    sender->setTransform(transform.Get(), scope.GetExceptionState());
+    ASSERT_FALSE(scope.GetExceptionState().HadException());
+  }
+
+  test::RunPendingTasks();
+  EXPECT_TRUE(IsAudio() ? audio_transformer.HasTransformerCallback()
+                        : video_transformer.HasTransformerCallback());
+
+  ThreadState::Current()->CollectAllGarbageForTesting();
+  ASSERT_FALSE(weak_sender);
+
+  scope.GetExecutionContext()->NotifyContextDestroyed();
+  EXPECT_FALSE(IsAudio() ? audio_transformer.HasTransformerCallback()
+                         : video_transformer.HasTransformerCallback());
 }
 
 }  // namespace blink
