@@ -1025,7 +1025,7 @@ void ScriptInjectionTracker::DidUpdatePermissionsInRenderer(
     content::RenderProcessHost& process) {
   DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
 
-  AddMatchingScriptsToProcess(extension, process);
+  AddMatchingScriptsToProcess(PassKey(), extension, process);
 }
 
 // static
