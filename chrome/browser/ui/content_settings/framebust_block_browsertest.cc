@@ -398,7 +398,7 @@ IN_PROC_BROWSER_TEST_F(FramebustBlockBrowserTest, CloseTabWithBubbleOpen) {
   // Use a second tab so that closing it does not close the browser.
   const GURL url = embedded_test_server()->GetURL("/iframe.html");
   ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-      browser(), url, WindowOpenDisposition::kNewForegroundTab,
+      browser(), url, WindowOpenDisposition::NEW_FOREGROUND_TAB,
       ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
   TabStripModel* tab_strip = browser()->GetTabStripModel();
   ASSERT_EQ(2, tab_strip->count());

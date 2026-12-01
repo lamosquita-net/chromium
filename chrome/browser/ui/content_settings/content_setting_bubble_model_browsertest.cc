@@ -421,7 +421,7 @@ class ContentSettingBubbleViewPopupTest
   views::Widget* OpenPopupPageAndShowBubble() {
     EXPECT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
         browser(), https_server_->GetURL("/popup_blocker/popup-many.html"),
-        WindowOpenDisposition::kNewForegroundTab,
+        WindowOpenDisposition::NEW_FOREGROUND_TAB,
         ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
     EXPECT_EQ(2, browser()->GetTabStripModel()->count());
 
