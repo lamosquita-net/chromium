@@ -65,15 +65,13 @@ class TestLocalFrameClient final : public EmptyLocalFrameClient {
     return std::make_unique<TestWebMediaPlayer>();
   }
 
-  MediaPlayerClient* client() const { return client_.Get(); }
-
-  void Trace(Visitor* visitor) const override {
-    visitor->Trace(client_);
-    EmptyLocalFrameClient::Trace(visitor);
-  }
+  MediaPlayerClient* client() const { return client_; }
 
  private:
-  Member<MediaPlayerClient> client_;
+  // [FlyWeb 156] MediaPlayerClient is not garbage collected in the 156 (it is
+  // a private base of HTMLMediaElement), so it cannot be held in a Member<>.
+  // The media element outlives every use of this pointer in these tests.
+  MediaPlayerClient* client_ = nullptr;
 };
 
 class ReentrantFocusoutListener final : public NativeEventListener {
