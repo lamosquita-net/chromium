@@ -4449,6 +4449,14 @@
       depends_on: ["SetHTMLCanRunScripts", "TrustedTypesCreateParserOptions"]
     },
     {
+      // FlyWeb: the streaming methods (streamHTML, streamAppendHTML,
+      // streamBeforeHTML... and their *Unsafe variants) ship separately from
+      // the other NewHTMLSettingMethods; Chrome gates both with one flag.
+      name: "NewHTMLStreamingMethods",
+      status: "experimental",
+      depends_on: ["NewHTMLSettingMethods"],
+    },
+    {
       // Fix for https://crbug.com/482862753
       name: "NoExtendSelectionToUserSelectNoneOutOfFlow",
       status: "stable"

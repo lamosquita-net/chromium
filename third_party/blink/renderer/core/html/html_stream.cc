@@ -128,7 +128,7 @@ WritableStream* HTMLStream::Create(ScriptState* script_state,
                                    Sanitizer::Mode sanitizer_mode,
                                    const FragmentParserOptions& options,
                                    ExceptionState& exception_state) {
-  CHECK(RuntimeEnabledFeatures::NewHTMLSettingMethodsEnabled());
+  CHECK(RuntimeEnabledFeatures::NewHTMLStreamingMethodsEnabled());
 
   CHECK(!ref_node || ref_node->parentNode() == target);
 
