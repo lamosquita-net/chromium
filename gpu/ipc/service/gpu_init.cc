@@ -637,6 +637,27 @@ bool GpuInit::InitializeAndStartSandbox(base::CommandLine* command_line,
     }
   }
 
+#if BUILDFLAG(IS_MAC)
+  // FlyWeb: ANGLE fell back to OpenGL because it refuses Metal on this Mac
+  // (machine model, GPU family 1, NVIDIA); see gl_factory_mac.cc. Graphite and
+  // WebGPU would run Dawn over Metal next to ANGLE's CGL context, a mix nobody
+  // has tested on those GPUs. Turn both off, so the fallback below moves this
+  // same launch from Graphite to Ganesh/GL and InitializeDawn() never runs.
+  // Does nothing when ANGLE started on Metal.
+  if (gl::GetANGLEImplementation() == gl::ANGLEImplementation::kOpenGL) {
+    if (gpu_feature_info_.IsFeatureEnabled(GPU_FEATURE_TYPE_SKIA_GRAPHITE) ||
+        gpu_feature_info_.IsFeatureEnabled(
+            GPU_FEATURE_TYPE_ACCELERATED_WEBGPU)) {
+      LOG(WARNING) << "FlyWeb: ANGLE runs on OpenGL; Graphite and WebGPU off";
+    }
+    gpu_feature_info_.status_values[GPU_FEATURE_TYPE_SKIA_GRAPHITE] =
+        kGpuFeatureStatusDisabled;
+    gpu_feature_info_.status_values[GPU_FEATURE_TYPE_ACCELERATED_WEBGPU] =
+        kGpuFeatureStatusDisabled;
+    gpu_preferences_.enable_webgpu = false;
+  }
+#endif  // BUILDFLAG(IS_MAC)
+
   // Try to fall back to a valid GrContextType after GpuFeatureInfo is
   // computed. For example, if the gpu_preferences_.gr_context_type is
   // kGraphiteDawn but the GpuFeatureInfo indicates Graphite is blocklisted or
