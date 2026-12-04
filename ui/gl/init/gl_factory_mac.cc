@@ -5,7 +5,6 @@
 #include "ui/gl/init/gl_factory.h"
 
 #include "base/check_op.h"
-#include "base/mac/mac_util.h"
 #include "base/notimplemented.h"
 #include "base/notreached.h"
 #include "base/trace_event/trace_event.h"
@@ -19,6 +18,7 @@
 #include "ui/gl/gl_surface_egl.h"
 #include "ui/gl/gl_surface_stub.h"
 #include "ui/gl/gl_switches.h"
+#include "ui/gl/gl_utils.h"
 
 namespace gl {
 namespace init {
@@ -29,9 +29,11 @@ std::vector<GLImplementationParts> GetAllowedGLImplementations() {
   // FlyWeb: ANGLE OpenGL as a fallback where ANGLE refuses Metal (machine
   // model, GPU family 1, NVIDIA). Kept after Metal: the EGL display list tries
   // Metal first and OpenGL only if the Metal display fails to initialize.
-  // Only before macOS 11, where the hardware GL GPU mode exists
-  // (features::IsMacOSBelow11()); on macOS 11+ nothing changes.
-  if (base::mac::MacOSVersion() < 11'00'00) {
+  // Only before macOS 13 (gl::IsANGLEOpenGLFallbackAllowed()), the same rule
+  // that gives the browser its hardware GL GPU mode; from macOS 13 on every
+  // Mac supports ANGLE Metal and nothing changes. On macOS 11 and 12 the GPU
+  // process then drops Graphite and WebGPU (gpu_init.cc).
+  if (IsANGLEOpenGLFallbackAllowed()) {
     impls.emplace_back(gl::ANGLEImplementation::kOpenGL);
   }
   impls.emplace_back(gl::ANGLEImplementation::kSwiftShader);

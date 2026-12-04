@@ -22,6 +22,11 @@
 #include "base/posix/eintr_wrapper.h"
 #endif
 
+#if BUILDFLAG(IS_MAC)
+#include "base/environment.h"
+#include "base/mac/mac_util.h"
+#endif
+
 #if BUILDFLAG(IS_WIN)
 #include <d3d11_1.h>
 #include "base/strings/stringprintf.h"
@@ -203,6 +208,13 @@ GLDisplayEGL* GetDisplayEGL(GpuPreference gpu_preference) {
 }
 
 #if BUILDFLAG(IS_MAC)
+
+bool IsANGLEOpenGLFallbackAllowed() {
+  static const bool allowed =
+      base::mac::MacOSVersion() < 13'00'00 ||
+      base::Environment::Create()->HasVar("FLYWEB_GL_FALLBACK_ANY_MACOS");
+  return allowed;
+}
 
 ScopedEnableTextureRectangleInShaderCompiler::
     ScopedEnableTextureRectangleInShaderCompiler(gl::GLApi* gl_api) {

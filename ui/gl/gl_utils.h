@@ -103,6 +103,15 @@ GL_EXPORT GLDisplayEGL* GetDefaultDisplayEGL();
 // Query the GLDisplayEGL by |gpu_preference|.
 GL_EXPORT GLDisplayEGL* GetDisplayEGL(GpuPreference gpu_preference);
 
+#if BUILDFLAG(IS_MAC)
+// FlyWeb: true where ANGLE OpenGL may stand in for ANGLE Metal, and where the
+// browser offers the hardware GL GPU mode so the GPU process can move from
+// Graphite to Ganesh/GL: before macOS 13 (from macOS 13 on every Mac supports
+// ANGLE Metal). FLYWEB_GL_FALLBACK_ANY_MACOS=1 lifts the version rule, to test
+// the path with --use-angle=gl on a newer Mac. Read once per process.
+GL_EXPORT bool IsANGLEOpenGLFallbackAllowed();
+#endif  // BUILDFLAG(IS_MAC)
+
 // Temporarily allows compilation of shaders that use the
 // ARB_texture_rectangle/ANGLE_texture_rectangle extension. We don't want to
 // expose the extension to WebGL user shaders but we still need to use it for
