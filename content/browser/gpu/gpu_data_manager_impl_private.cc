@@ -82,6 +82,7 @@
 #include "ui/gl/gl_features.h"
 #include "ui/gl/gl_implementation.h"
 #include "ui/gl/gl_switches.h"
+#include "ui/gl/gl_utils.h"
 #include "ui/gl/gpu_preference.h"
 #include "ui/gl/gpu_switching_manager.h"
 
@@ -438,8 +439,12 @@ class HDRProxy {
 GpuDataManagerImplPrivate::GpuDataManagerImplPrivate(GpuDataManagerImpl* owner)
     : owner_(owner),
 #if BUILDFLAG(IS_MAC)
-      // FlyWeb B1d: Ganesh/GL over ANGLE Metal on macOS 10.14 (no Graphite).
-      supports_gpu_mode_hardware_gl_(features::IsMacOSBelow11()),
+      // FlyWeb B1d: Ganesh/GL over ANGLE Metal before macOS 11 (no Graphite).
+      // FlyWeb: also on macOS 11 and 12, where ANGLE may fall back to OpenGL
+      // and the GPU process then moves from Graphite to Ganesh/GL; kGL must be
+      // in its fallback list (gl::IsANGLEOpenGLFallbackAllowed()).
+      supports_gpu_mode_hardware_gl_(features::IsMacOSBelow11() ||
+                                     gl::IsANGLEOpenGLFallbackAllowed()),
 #elif BUILDFLAG(IS_ANDROID)
       supports_gpu_mode_hardware_gl_(
           !base::android::device_info::is_desktop() ||
