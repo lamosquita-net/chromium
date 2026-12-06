@@ -386,10 +386,12 @@ class EditingCommandSubframeTest : public SimTest {
     Compositor().BeginFrame();
 
     subframe_ = To<LocalFrame>(
-        To<HTMLIFrameElement>(GetElementById("subframe"))->ContentFrame());
+        To<HTMLIFrameElement>(
+            GetDocument().getElementById(AtomicString("subframe")))
+            ->ContentFrame());
     ASSERT_TRUE(subframe_);
 
-    Element* use = GetElementById("target_use");
+    Element* use = GetDocument().getElementById(AtomicString("target_use"));
     ShadowRoot* root = use->UserAgentShadowRoot();
     ASSERT_TRUE(root);
     auto* nested_frame = MakeGarbageCollected<HTMLIFrameElement>(GetDocument());
@@ -402,7 +404,7 @@ class EditingCommandSubframeTest : public SimTest {
   }
 
   void ScheduleUseRebuild() {
-    GetElementById("target_use")
+    GetDocument().getElementById(AtomicString("target_use"))
         ->setAttribute(svg_names::kHrefAttr, AtomicString("#r2"));
   }
 
@@ -504,7 +506,7 @@ TEST_F(EditingCommandTest, ExecuteNoOpWhenBeforeInputNavigatesToNewDocument) {
   Selection().SetSelection(
       SetSelectionTextToBody("<div id='ed' contenteditable>^initial|</div>"),
       SetSelectionOptions());
-  Element* div = GetElementById("ed");
+  Element* div = GetDocument().getElementById(AtomicString("ed"));
   div->Focus();
 
   Document& initial_doc = GetDocument();
