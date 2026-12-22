@@ -81,6 +81,13 @@ scoped_refptr<RefcountedKeyedService> BuildPasswordStore(
 #if !BUILDFLAG(IS_ANDROID)
   affiliation_service = AffiliationServiceFactory::GetForProfile(profile);
 #endif
+#if BUILDFLAG(IS_ANDROID)
+  // FlyWeb A1: as brave-core 1.98.63 (its macro, inlined here so the desktop
+  // object stays identical): the local password store on Android needs the
+  // affiliation service too.
+  affiliation_service = AffiliationServiceFactory::GetForProfile(profile);
+#endif
+
 
   scoped_refptr<PasswordStore> ps =
       base::MakeRefCounted<password_manager::PasswordStore>(

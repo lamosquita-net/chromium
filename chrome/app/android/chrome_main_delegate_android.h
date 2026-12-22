@@ -14,7 +14,7 @@
 #include "content/public/browser/browser_main_runner.h"
 
 // Android override of ChromeMainDelegate
-class ChromeMainDelegateAndroid : public ChromeMainDelegate {
+class ChromeMainDelegateAndroid : public BraveMainDelegate {
  public:
   ChromeMainDelegateAndroid();
 

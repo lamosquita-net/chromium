@@ -213,7 +213,7 @@ public class SplitChromeApplication extends SplitCompatApplication {
             // fieldtrial_testing_config.json.
             ContextUtils.sDoFeatureListInitHookForTesting =
                     InitializeFeatureList::initializeFeatureList;
-        } else if (!BuildConfig.IS_CHROME_BRANDED || !VariationsSeedFetcher.shouldFetchSeed()) {
+        } else if (!true /* BuildConfig.IS_CHROME_BRANDED override for Brave */ || !VariationsSeedFetcher.shouldFetchSeed()) {
             // For non-Chrome branded builds, we should initialize the feature list early to
             // apply the fieldtrial_testing_config.json. Otherwise, we should initialize the
             // feature list early in non-first run when we are not fetching the first run

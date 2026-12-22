@@ -30,6 +30,7 @@ public class BottomBarConfigUtils {
     // LINT.IfChange(isBottomBarEnabled)
     /** Whether the bottom bar is enabled. */
     public static boolean isBottomBarEnabled(Context context) {
+        if (!BraveBottomBarUserPrefs.isBottomBarEnabled()) return false;
         return !DeviceFormFactor.isNonMultiDisplayContextOnTablet(context)
                 && !DeviceInfo.isAutomotive()
                 && ChromeFeatureList.sAndroidBottomBar.isEnabled();

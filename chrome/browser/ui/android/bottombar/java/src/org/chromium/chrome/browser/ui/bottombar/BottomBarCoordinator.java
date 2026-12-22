@@ -44,7 +44,7 @@ public class BottomBarCoordinator implements BottomBar, Destroyable {
     private final BottomBarMediator mMediator;
     private final BottomBarView mView;
     private final PropertyModelChangeProcessor<PropertyModel, BottomBarView, PropertyKey> mMcp;
-    private final BottomBarButtonManager mButtonManager;
+    protected final BottomBarButtonManager mButtonManager;
     private final BottomBarPromoDialogCoordinator mPromoDialogCoordinator;
     private final NullableObservableSupplier<Tab> mTabSupplier;
 
@@ -90,7 +90,7 @@ public class BottomBarCoordinator implements BottomBar, Destroyable {
         mModel = new PropertyModel.Builder(BottomBarProperties.ALL_KEYS).build();
 
         mButtonManager =
-                new BottomBarButtonManager(configs, actionRegistry, mModel, ActionId.NEW_TAB);
+                new BraveBottomBarButtonManager(configs, actionRegistry, mModel, ActionId.NEW_TAB);
 
         mPromoDialogCoordinator =
                 new BottomBarPromoDialogCoordinator(
@@ -118,7 +118,7 @@ public class BottomBarCoordinator implements BottomBar, Destroyable {
         mMcp = PropertyModelChangeProcessor.create(mModel, mView, BottomBarViewBinder::bind);
     }
 
-    private List<ActionConfig> createActionConfigs(
+    protected List<ActionConfig> createActionConfigs(
             BottomBarView view, boolean shouldIncludeHomeButton) {
         List<ActionConfig> configs = new ArrayList<>();
 

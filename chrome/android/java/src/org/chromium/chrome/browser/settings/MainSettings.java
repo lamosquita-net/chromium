@@ -834,6 +834,7 @@ public class MainSettings extends ChromeBaseSettingsFragment
     }
 
     private static boolean shouldShowAddressBarPref(Context context) {
+        if ((true)) return false;
         // Similar to ToolbarPositionController#isToolbarPositionCustomizationEnabled(), except
         // - no CCT checks (settings are not accessible from CCTs),
         // - showing on Foldables in unfolded (open) state.

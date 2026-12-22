@@ -20,6 +20,8 @@ import java.util.Set;
  */
 @NullMarked
 public abstract class MediaSessionObserver {
+    /** Called only when a new document commits in the primary main frame. */
+    public void mediaSessionDocumentChanged() {}
     private @Nullable MediaSession mMediaSession;
 
     /** Construct a MediaSessionObserver and start observing |mediaSession|. */

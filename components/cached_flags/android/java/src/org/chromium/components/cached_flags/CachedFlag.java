@@ -50,7 +50,7 @@ import java.util.function.Supplier;
  */
 @NullMarked
 public class CachedFlag extends Flag {
-    private final boolean mDefaultValue;
+    protected boolean mDefaultValue;
     private @Nullable String mPreferenceKey;
     private @Nullable Supplier<Boolean> mValueSupplier;
 

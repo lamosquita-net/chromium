@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-
-<grit latest_public_release="0" current_release="1"
-      source_lang_id="en" enc_check="möl">
+<?xml version='1.0' encoding='UTF-8'?>
+<!--This file is created by l10nUtil.js. Do not edit manually.-->
+<grit latest_public_release="0" current_release="1" source_lang_id="en" enc_check="möl">
   <outputs>
     <output filename="values-af/browser_ui_strings.xml" lang="af" type="android" />
     <output filename="values-am/browser_ui_strings.xml" lang="am" type="android" />
@@ -190,7 +189,7 @@
       <message name="IDS_SAVE" desc="Label for a button to save a change. Used in multiple contexts. [CHAR_LIMIT=20]">
         Save
       </message>
-      <message name="IDS_DETAILS_LINK" desc="Settings > Lite mode (mobile), static title for data usage breakdown." meaning="Short for 'view details'. Link; static title.">
+      <message name="IDS_DETAILS_LINK" desc="Settings &gt; Lite mode (mobile), static title for data usage breakdown." meaning="Short for 'view details'. Link; static title.">
         Details
       </message>
      <message name="IDS_DONE" desc="Label for a button to save a change or finish editing data. Used in multiple contexts. [CHAR_LIMIT=20]">
@@ -229,7 +228,7 @@
       <message name="IDS_MORE" desc="Generic label for a button to show more items or options. [CHAR_LIMIT=20]">
         More
       </message>
-      <message name="IDS_CLOSE" desc="Content description for a button to close a dialog or popup" >
+      <message name="IDS_CLOSE" desc="Content description for a button to close a dialog or popup">
         Close
       </message>
       <message name="IDS_RELOAD" desc="Label for a button that reloads the page. Used in multiple contexts. [CHAR_LIMIT=20]">
@@ -283,7 +282,7 @@
       <message name="IDS_SEARCH" desc="The label for a search button.">
         Search
       </message>
-      <message name="IDS_SETTINGS" desc="Title for Chrome's Settings.">
+      <message name="IDS_SETTINGS" desc="Title for FlyWeb's Settings.">
         Settings
       </message>
       <message name="IDS_SHOW_INFO" desc="The label for a info button to show info.">
@@ -403,7 +402,7 @@
       <message name="IDS_MENU_HELP_NO_FEEDBACK" desc="Menu item for opening the help page when feedback is disabled. [CHAR_LIMIT=27]">
         Help
       </message>
-      <message name="IDS_AUTOMATICALLY_BLOCKED" desc="Description displayed next to an origin when it was placed under embargo by Chrome. This indicates to the user that the origin is blocked automatically instead of being the result of the user's decision.">
+      <message name="IDS_AUTOMATICALLY_BLOCKED" desc="Description displayed next to an origin when it was placed under embargo by FlyWeb. This indicates to the user that the origin is blocked automatically instead of being the result of the user's decision.">
         Automatically blocked
       </message>
 
@@ -470,7 +469,7 @@
         Learn about its source and topic
       </message>
       <message name="IDS_PAGE_INFO_DOMAIN_HIDDEN" desc="Message to display in the page info bubble when the domain is hidden.">
-        This content is from <ph name="DOMAIN_NAME">%1$s<ex>google.com</ex></ph>, delivered by Google.
+        This content is from <ph name="DOMAIN_NAME">%1$s<ex>google.com</ex></ph>, delivered by FlyWeb.
       </message>
       <message name="IDS_PAGE_INFO_HISTORY_TITLE" desc="Label used in the Page Info dialog above the history list.">
         History
@@ -511,9 +510,7 @@
       <message name="IDS_PAGE_INFO_PERMISSIONS_SUMMARY_1_BLOCKED" desc="Summary page info permissions string for for one blocked permission.">
         <ph name="PERMISSION_1">%1$s<ex>Location</ex></ph> blocked
       </message>
-      <message name="IDS_PAGE_INFO_PERMISSIONS_SUMMARY_2_MIXED" desc="Summary page info permissions string for 2 permissions, with a mix of allowed/blocked.
-      For the languages in which allowed/blocked have to agree with the gender of the permission, a translation of the string 'PERMISSION_1 and PERMISSION_2' should be used instead.
-      Refer to b/168814348 for more details.">
+      <message name="IDS_PAGE_INFO_PERMISSIONS_SUMMARY_2_MIXED" desc="Summary page info permissions string for 2 permissions, with a mix of allowed/blocked.       For the languages in which allowed/blocked have to agree with the gender of the permission, a translation of the string 'PERMISSION_1 and PERMISSION_2' should be used instead.       Refer to b/168814348 for more details.">
         <ph name="PERMISSION_1">%1$s<ex>Location</ex></ph> allowed, <ph name="PERMISSION_2">%2$s<ex>Sound</ex></ph> blocked
       </message>
       <message name="IDS_PAGE_INFO_PERMISSIONS_SUMMARY_2_ALLOWED" desc="Summary page info permissions string for 2 permissions, all allowed.">
@@ -537,8 +534,8 @@
         =1 {<ph name="PERMISSION_1">%1$s<ex>Location</ex></ph>, <ph name="PERMISSION_2">%2$s<ex>Sound</ex></ph>, and <ph name="NUM_MORE">%3$s<ex>1</ex></ph> more blocked}
         other {<ph name="PERMISSION_1">%1$s<ex>Location</ex></ph>, <ph name="PERMISSION_2">%2$s<ex>Sound</ex></ph>, and <ph name="NUM_MORE">%3$s<ex>2</ex></ph> more blocked}}
       </message>
-      <message name="IDS_PAGE_INFO_LITE_MODE_HTTPS_IMAGE_COMPRESSION" desc="This text is displayed in the page info bubble when the currently viewed page has https images that were optimized by Google">
-        To save you data, this page's images have been optimized by Google.
+      <message name="IDS_PAGE_INFO_LITE_MODE_HTTPS_IMAGE_COMPRESSION" desc="This text is displayed in the page info bubble when the currently viewed page has https images that were optimized by FlyWeb">
+        To save you data, this page's images have been optimized by FlyWeb.
       </message>
       <message name="IDS_PAGE_INFO_OPEN_ONLINE_BUTTON" desc="Text in the button that attempts to open an online version of the offline website displayed in the tab.">
         Open Online
@@ -562,11 +559,11 @@
         Cookies and other site data are used to remember you, for example to sign you in or to personalize ads. To manage cookies for all sites, see <ph name="BEGIN_LINK">&lt;link&gt;</ph>Settings<ph name="END_LINK">&lt;/link&gt;</ph>.
       </message>
       <message name="IDS_PAGE_INFO_COOKIES_BLOCKING_RESTART_TODAY_TITLE" desc="Subtitle shown on the Page Info UI when cookies are allowed temporarily, indicating how long until they are no longer allowed. Used for the Today's variation.">
-        Chrome will block cookies again today
+        FlyWeb will block cookies again today
       </message>
       <message name="IDS_PAGE_INFO_COOKIES_BLOCKING_RESTART_TRACKING_PROTECTION_TITLE" desc="Subtitle shown on the Page Info UI when cookies are allowed temporarily, indicating how long until they are no longer allowed.">
         {DAYS, plural,
-          =1 {Chrome will block cookies again tomorrow}
+          =1 {FlyWeb will block cookies again tomorrow}
           other {# days until cookies are blocked again}}
       </message>
       <message name="IDS_PAGE_INFO_COOKIES_PERMANENT_ALLOWED_TITLE" desc="A subtitle in the Page Info UI if cookies were allowed by the user and they won't be automatically blocked again the future.">
@@ -638,14 +635,14 @@
       <message name="IDS_MEDIA_CAPTURE_NOTIFICATION_CONTENT_TEXT" desc="Url of the current tab. The notification will display this text for the user to identify the tab to return to.">
         Tap to return to <ph name="URL_OF_THE_CURRENT_TAB">%1$s<ex>https://apprtc.appspot.com</ex></ph>
       </message>
-      <message name="IDS_MEDIA_CAPTURE_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Incognito tab which has created the notification.">
+      <message name="IDS_MEDIA_CAPTURE_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Private tab which has created the notification.">
         Tap to return to the site
       </message>
       <message name="IDS_ACCESSIBILITY_STOP" desc="Accessible name for a button that stops playing or recording media.">
         Stop
       </message>
-      <message name="IDS_NOTIFICATION_INCOGNITO_TAB" desc="Text used as notifications source when the notification is from Incognito tabs.">
-        Incognito tab
+      <message name="IDS_NOTIFICATION_INCOGNITO_TAB" desc="Text used as notifications source when the notification is from Private tabs.">
+        Private tab
       </message>
       <message name="IDS_NOTIFICATION_CATEGORY_COMPLETED_DOWNLOADS" desc="Label for completed download notifications, within a list of notification categories. [CHAR_LIMIT=32]">
         Completed downloads
@@ -679,7 +676,7 @@
       <message name="IDS_BLUETOOTH_NOTIFICATION_CONTENT_TEXT" desc="Url of the current tab. The notification will display this text for the user to identify the tab to return to.">
         Tap to return to <ph name="URL_OF_THE_CURRENT_TAB">%1$s<ex>https://googlechrome.github.io/samples/web-bluetooth/device-info.html</ex></ph>
       </message>
-      <message name="IDS_BLUETOOTH_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Incognito tab which has created the notification.">
+      <message name="IDS_BLUETOOTH_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Private tab which has created the notification.">
         Tap to return to the site
       </message>
       <!-- Bookmarks -->
@@ -693,7 +690,7 @@
       <message name="IDS_USB_NOTIFICATION_CONTENT_TEXT" desc="Url of the current tab. The notification will display this text for the user to identify the tab to return to.">
         Tap to return to <ph name="URL_OF_THE_CURRENT_TAB">%1$s<ex>https://webusb.github.io/arduino/demos/console/</ex></ph>
       </message>
-      <message name="IDS_USB_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Incognito tab which has created the notification.">
+      <message name="IDS_USB_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Private tab which has created the notification.">
         Tap to return to the site
       </message>
 
@@ -704,7 +701,7 @@
       <message name="IDS_SERIAL_NOTIFICATION_CONTENT_TEXT" desc="Url of the current tab. The notification will display this text for the user to identify the tab to return to.">
         Tap to return to <ph name="URL_OF_THE_CURRENT_TAB">%1$s<ex>https://googlechromelabs.github.io/serial-terminal/</ex></ph>
       </message>
-      <message name="IDS_SERIAL_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Incognito tab which has created the notification.">
+      <message name="IDS_SERIAL_NOTIFICATION_CONTENT_TEXT_INCOGNITO" desc="The notification will display this text for the user to return to the Private tab which has created the notification.">
         Tap to return to the site
       </message>
 
@@ -758,7 +755,7 @@
       <message name="IDS_ACCESSIBILITY_LISTEN_IN_THE_BACKGROUND" desc="The accessibility text for the button in a Picture-in-Picture window that closes the window and keeps the media playing in the background.">
         Listen in the background
       </message>
-      <message name="IDS_MEDIA_NOTIFICATION_INCOGNITO" desc="Text used as a placeholder for a media notification about playing media, when notification is shown from Incognito tab.">
+      <message name="IDS_MEDIA_NOTIFICATION_INCOGNITO" desc="Text used as a placeholder for a media notification about playing media, when notification is shown from Private tab.">
         A site is playing media
       </message>
 
@@ -771,7 +768,7 @@
       <message name="IDS_CLIENT_CERT_UNSUPPORTED_TITLE" desc="Title of a dialog box for when the operating system does not support client SSL certificate selection" formatter_data="android_java">
         Unable to select certificate.
       </message>
-      <message name="IDS_CLIENT_CERT_UNSUPPORTED_MESSAGE" desc="The message in a dialog box for when the operating system does not support client SSL certificate selection"  formatter_data="android_java">
+      <message name="IDS_CLIENT_CERT_UNSUPPORTED_MESSAGE" desc="The message in a dialog box for when the operating system does not support client SSL certificate selection" formatter_data="android_java">
         Client side certificate selection is not supported by the operating system.
       </message>
 
@@ -780,17 +777,17 @@
         Options available near bottom of the screen
       </message>
 
-      <!-- Warning on sharing info with external apps in Incognito mode -->
-      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_WARNING" desc="Alert dialog text warning the user (who is currently in Incognito mode) that the site they are currently using is going to share data with an external application." formatter_data="android_java">
-        This site is about to share information with an app outside of Incognito mode.
+      <!-- Warning on sharing info with external apps in Private mode -->
+      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_WARNING" desc="Alert dialog text warning the user (who is currently in Private mode) that the site they are currently using is going to share data with an external application." formatter_data="android_java">
+        This site is about to share information with an app outside of Private mode.
       </message>
-      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_WARNING_TITLE" desc="Title for dialog asking if the user wants to leave Incognito mode. [CHAR_LIMIT=32]" formatter_data="android_java">
-        Leave Incognito mode?
+      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_WARNING_TITLE" desc="Title for dialog asking if the user wants to leave Private mode. [CHAR_LIMIT=32]" formatter_data="android_java">
+        Leave Private mode?
       </message>
-      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_STAY" desc="Label for the dialog button to stay in Incognito mode. [CHAR_LIMIT=20]" formatter_data="android_java">
+      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_STAY" desc="Label for the dialog button to stay in Private mode. [CHAR_LIMIT=20]" formatter_data="android_java">
         Stay
       </message>
-      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_LEAVE" desc="Label for the dialog button to leave Incognito mode. [CHAR_LIMIT=20]" formatter_data="android_java">
+      <message name="IDS_EXTERNAL_APP_LEAVE_INCOGNITO_LEAVE" desc="Label for the dialog button to leave Private mode. [CHAR_LIMIT=20]" formatter_data="android_java">
         Leave
       </message>
 
@@ -916,7 +913,7 @@
 
       <!-- WebApk name/icon report abuse dialog -->
       <message name="IDS_WEBAPK_REPORT_ABUSE_DIALOG_TITLE" desc="The title at the top of the report abuse dialog.">
-        Uninstall '<ph name="APP_NAME">%1$s<ex>Google App</ex></ph>'?
+        Uninstall '<ph name="APP_NAME">%1$s<ex>FlyWeb App</ex></ph>'?
       </message>
       <message name="IDS_WEBAPK_REPORT_ABUSE_CHECKBOX" desc="The label for the box you check when you want to report an app for abuse.">
         Report abuse
@@ -1012,11 +1009,11 @@
       <message name="IDS_ACCESSIBILITY_CAPTIONS_TITLE" desc="Title of the preference that allows the user to update caption settings.">
         Captions
       </message>
-      <message name="IDS_JUMP_START_OMNIBOX_TITLE" desc="When this preference is enabled, Chrome start-up time is reduced, and the user is taken directly to an active Omnibox">
+      <message name="IDS_JUMP_START_OMNIBOX_TITLE" desc="When this preference is enabled, FlyWeb start-up time is reduced, and the user is taken directly to an active Omnibox">
         Jump-start Omnibox
       </message>
-      <message name="IDS_JUMP_START_OMNIBOX_SUMMARY" desc="When this preference is enabled, Chrome start-up time is reduced, and the user is taken directly to an active Omnibox">
-        Launch Chrome with the Omnibox focused, reducing start-up time on low-end devices.
+      <message name="IDS_JUMP_START_OMNIBOX_SUMMARY" desc="When this preference is enabled, FlyWeb start-up time is reduced, and the user is taken directly to an active Omnibox">
+        Launch FlyWeb with the Omnibox focused, reducing start-up time on low-end devices.
       </message>
       <message name="IDS_TOUCHPAD_OVERSCROLL_HISTORY_NAVIGATION_TITLE" desc="Title of the preference to enable swipe-to-navigate by touchpad horizontal overscroll">
         Swipe between pages using a touchpad
@@ -1078,7 +1075,7 @@
         Match Android font size
       </message>
       <message name="IDS_PAGE_ZOOM_INCLUDE_OS_ADJUSTMENT_SUMMARY" translateable="false" desc="Summary of the preference that allows the user to control if page zoom adjusts for OS level setting">
-        When enabled, Chrome will adjust web content size to match your Android setting
+        When enabled, FlyWeb will adjust web content size to match your Android setting
       </message>
       <message name="IDS_PAGE_ZOOM_ALWAYS_SHOW_PREFERENCE_TITLE" desc="Title of the preference that allows the user to always show the menu item for zoom">
         Show zoom option in main menu
@@ -1158,13 +1155,13 @@
 
       <!-- Auxiliary search Magic Stack strings -->
       <message name="IDS_AUXILIARY_SEARCH_BROWSING_DATA_MODULE_NAME" desc="Name of the auxiliary search module on NTP for browsing data donation.">
-        Get Chrome suggestions in other apps
+        Get FlyWeb suggestions in other apps
       </message>
       <message name="IDS_AUXILIARY_SEARCH_BROWSING_DATA_MODULE_CONTEXT_MENU_HIDE" desc="The string that is going to be part of the context menu item string to hide the auxiliary search browsing data card.">
-        Hide Get Chrome suggestions in other apps
+        Hide Get FlyWeb suggestions in other apps
       </message>
       <message name="IDS_AUXILIARY_SEARCH_BROWSING_DATA_MODULE_CONTENT" desc="Content of the auxiliary search module on NTP for browsing data donation.">
-        Chrome can now show you suggestions in other apps based on your browsing data, such as recent browsing history. This data is processed securely on your device. You can turn this off anytime in Chrome settings.
+        FlyWeb can now show you suggestions in other apps based on your browsing data, such as recent browsing history. This data is processed securely on your device. You can turn this off anytime in FlyWeb settings.
       </message>
       <message name="IDS_AUXILIARY_SEARCH_MODULE_NAME" desc="Name of the auxiliary search module on NTP.">
         View tabs in your app list
@@ -1173,16 +1170,16 @@
         Hide View tabs in your app list
       </message>
       <message name="IDS_AUXILIARY_SEARCH_MODULE_CONTENT" desc="Content of the auxiliary search module on NTP for a device with this feature enabled by default..">
-        Chrome now shares your recent tabs with your device. You’ll see them in your device’s app list and search results. You can turn this off anytime in Chrome settings.
+        FlyWeb now shares your recent tabs with your device. You’ll see them in your device’s app list and search results. You can turn this off anytime in FlyWeb settings.
       </message>
       <message name="IDS_AUXILIARY_SEARCH_MODULE_CONTENT_SHORT" desc="Content of the auxiliary search module on NTP for a device with this feature enabled by default..">
-        Chrome now shows your recent tabs in your device's app list and search results. You can turn this off anytime in Chrome settings.
+        FlyWeb now shows your recent tabs in your device's app list and search results. You can turn this off anytime in FlyWeb settings.
       </message>
       <message name="IDS_AUXILIARY_SEARCH_MODULE_CONTENT_DEFAULT_OFF" desc="Content of the auxiliary search module on NTP for a device with this feature disabled by default.">
-        Let Chrome share your recent tabs with your device to see them in your device's app list and search results. You can turn this on or off in Chrome settings.
+        Let FlyWeb share your recent tabs with your device to see them in your device's app list and search results. You can turn this on or off in FlyWeb settings.
       </message>
       <message name="IDS_AUXILIARY_SEARCH_MODULE_CONTENT_DEFAULT_OFF_SHORT" desc="Content of the auxiliary search module on NTP for a device with this feature disabled by default.">
-        Let Chrome show your recent tabs in your device’s app list and search results. You can turn this off anytime in Chrome settings.
+        Let FlyWeb show your recent tabs in your device’s app list and search results. You can turn this off anytime in FlyWeb settings.
       </message>
       <message name="IDS_AUXILIARY_SEARCH_MODULE_BUTTON_GO_TO_SETTINGS" desc="The text shown on the Go to settings button on the auxiliary search module on NTP.">
         Go to settings
@@ -1199,10 +1196,10 @@
 
       <!-- Educational tip module strings -->
       <message name="IDS_EDUCATIONAL_TIP_MODULE_NAME" desc="The string that is shown in settings to customize whether the educational tip card should be enabled.">
-        Chrome tips
+        FlyWeb tips
       </message>
       <message name="IDS_EDUCATIONAL_TIP_MODULE_CONTEXT_MENU_HIDE" desc="The string that is going to be part of the context menu item string to hide the educational tip card.">
-        Hide Chrome tips card
+        Hide FlyWeb tips card
       </message>
       <message name="IDS_EDUCATIONAL_TIP_MODULE_BUTTON" desc="Name of the clickable button in the educational tip module on NTP.">
         Show me how
@@ -1213,13 +1210,13 @@
       <message name="IDS_ACCESSIBILITY_EDUCATIONAL_TIP_SETUP_LIST_SEE_MORE" is_accessibility_with_no_ui="true" desc="Accessibility label of the see more button of the setup list module.">
         See more setup list
       </message>
-      <message name="IDS_USE_CHROME_BY_DEFAULT" desc="Generic title prompting the user to set Chrome as their default browser.">
-        Use Chrome by default
+      <message name="IDS_USE_CHROME_BY_DEFAULT" desc="Generic title prompting the user to set FlyWeb as their default browser.">
+        Use FlyWeb by default
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_DESCRIPTION" desc="Description of the default browser section in the educational tip module on NTP.">
-        You can use Chrome any time you tap links in messages, documents and other apps
+        You can use FlyWeb any time you tap links in messages, documents and other apps
       </message>
-      <message name="IDS_SETUP_LIST_DEFAULT_BROWSER_PROMO_BUTTON" desc="Text on the clickable button for the default browser promo in the setup list that invites users to set Chrome as their default browser.">
+      <message name="IDS_SETUP_LIST_DEFAULT_BROWSER_PROMO_BUTTON" desc="Text on the clickable button for the default browser promo in the setup list that invites users to set FlyWeb as their default browser.">
         Set default
       </message>
       <message name="IDS_EDUCATIONAL_TIP_TAB_GROUP_TITLE" desc="Title of the tab group promo in the educational tip module on NTP.">
@@ -1238,7 +1235,7 @@
         Customize your homepage
       </message>
       <message name="IDS_EDUCATIONAL_TIP_NTP_THEME_DESCRIPTION" desc="Description of the NTP theme promo in the educational tip module on NTP.">
-        Make Chrome your own with custom colors and images for your homepage
+        Make FlyWeb your own with custom colors and images for your homepage
       </message>
       <message name="IDS_EDUCATIONAL_TIP_NTP_THEME_PROMO_BUTTON" desc="Text on the clickable button for the ntp theme promo in the Educational tip module on NTP.">
         Try it now
@@ -1250,22 +1247,22 @@
         You can delete some or all of your history, cookies, site data and more
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_DESCRIPTION" desc="Description of the default browser section's bottom sheet in the educational tip module on NTP.">
-        You can now use Chrome anytime you browse or tap links in messages, documents, and other apps.
+        You can now use FlyWeb anytime you browse or tap links in messages, documents, and other apps.
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_FIRST_STEP" desc="The first step in the bottom sheet of the default browser section within the educational tip module on the NTP.">
         On your phone, open Settings
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_SECOND_STEP" desc="The second step in the bottom sheet of the default browser section within the educational tip module on the NTP.">
-        Tap Apps  > Default apps
+        Tap Apps  &gt; Default apps
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_SECOND_STEP_ACCESSIBILITY" desc="Accessibility string that describes the second step in the bottom sheet of the default browser section within the educational tip module on the NTP.">
         Tap Apps then tap Default apps
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_THIRD_STEP" desc="The third step in the bottom sheet of the default browser section within the educational tip module on the NTP.">
-        Tap Browser app > Chrome
+        Tap Browser app &gt; FlyWeb
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_THIRD_STEP_ACCESSIBILITY" desc="Accessibility string that describes the third step in the bottom sheet of the default browser section within the educational tip module on the NTP.">
-        Tap Browser app then tap Chrome
+        Tap Browser app then tap FlyWeb
       </message>
       <message name="IDS_EDUCATIONAL_TIP_DEFAULT_BROWSER_BOTTOM_SHEET_BUTTON" desc="The name of the button in the bottom sheet of the default browser section within the educational tip module on the NTP">
         Settings
@@ -1292,13 +1289,13 @@
       <!-- Setup List strings -->
 
       <!-- Setup list Sign in promo strings -->
-      <message name="IDS_EDUCATIONAL_TIP_SIGN_IN_PROMO_TITLE" desc="Title of the sign in promo that invites users to sign in to Chrome in the educational tip module on NTP.">
-        Make Chrome your own
+      <message name="IDS_EDUCATIONAL_TIP_SIGN_IN_PROMO_TITLE" desc="Title of the sign in promo that invites users to sign in to FlyWeb in the educational tip module on NTP.">
+        Make FlyWeb your own
       </message>
-      <message name="IDS_EDUCATIONAL_TIP_SIGN_IN_PROMO_DESCRIPTION" desc="Description of the sign in promo that invites users to sign in to Chrome in the educational tip module on NTP.">
+      <message name="IDS_EDUCATIONAL_TIP_SIGN_IN_PROMO_DESCRIPTION" desc="Description of the sign in promo that invites users to sign in to FlyWeb in the educational tip module on NTP.">
         Sign in to easily continue on all your devices
       </message>
-      <message name="IDS_EDUCATIONAL_TIP_SIGN_IN_PROMO_BUTTON" desc="Text on the clickable button on the sign in promo that invites users to sign in to Chrome in the educational tip module on NTP.">
+      <message name="IDS_EDUCATIONAL_TIP_SIGN_IN_PROMO_BUTTON" desc="Text on the clickable button on the sign in promo that invites users to sign in to FlyWeb in the educational tip module on NTP.">
         Sign in to start
       </message>
 
@@ -1307,12 +1304,12 @@
         Enhance your security
       </message>
       <message name="IDS_EDUCATIONAL_TIP_ENHANCED_SAFE_BROWSING_DESCRIPTION" desc="Description of the enhanced safe browsing promo that invites users to turn on enhanced safe browsing in the educational tip module on NTP.">
-        Get Chrome’s strongest protection against online threats
+        Get FlyWeb’s strongest protection against online threats
       </message>
 
       <!-- Setup list Save Passwords promo strings -->
       <message name="IDS_EDUCATIONAL_TIP_SAVE_PASSWORDS_TITLE" desc="Title of the Save Passwords promo that invites users to turn on the save passwords feature in the educational tip module on NTP.">
-        Save passwords in Chrome
+        Save passwords in FlyWeb
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SAVE_PASSWORDS_DESCRIPTION" desc="Description of the Save Passwords promo that invites users to turn on the save passwords feature in the educational tip module on NTP.">
         Sign in quickly and easily into sites and apps
@@ -1326,7 +1323,7 @@
         Sign in to any website
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SAVE_PASSWORDS_BOTTOM_SHEET_SECOND_STEP" desc="The second step in the bottom sheet of the save passwords section within the educational tip module on the NTP.">
-        Chrome will offer to save your password
+        FlyWeb will offer to save your password
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SAVE_PASSWORDS_BOTTOM_SHEET_THIRD_STEP" desc="The third step in the bottom sheet of the save passwords section within the educational tip module on the NTP.">
         Tap Yes to easily use this password the next time you sign in
@@ -1335,7 +1332,7 @@
         Save passwords instructional bottom sheet has closed
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SAVE_PASSWORDS_BOTTOM_SHEET_CONTENT_DESCRIPTION" desc="Accessibility string that describes the save passwords bottom sheet.">
-        Instructional bottom sheet for saving passwords in Chrome
+        Instructional bottom sheet for saving passwords in FlyWeb
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SAVE_PASSWORDS_BOTTOM_SHEET_ACCESSIBILITY_OPENED_FULL" desc="Accessibility string that describes that the save passwords bottom sheet has fully opened.">
         Save passwords instructional bottom sheet has fully opened
@@ -1365,7 +1362,7 @@
         You’re all set!
       </message>
       <message name="IDS_SETUP_LIST_CELEBRATORY_PROMO_DESCRIPTION" desc="Description for the celebratory promo shown when all setup tasks are completed.">
-        You’ll now get the most out of Chrome on your device.
+        You’ll now get the most out of FlyWeb on your device.
       </message>
 
       <message name="IDS_EDUCATIONAL_TIP_BUTTON_GO_TO_SETTINGS" desc="Text on the clickable button for promos that invites users to adjust settings in the educational tip module on NTP.">
@@ -1377,11 +1374,11 @@
       </message>
 
       <!-- Setup List "See More" bottom sheet strings -->
-      <message name="IDS_GET_THE_MOST_OUT_OF_CHROME" desc="a generic promotional title for Chrome.">
-        Get the most out of Chrome
+      <message name="IDS_GET_THE_MOST_OUT_OF_CHROME" desc="a generic promotional title for FlyWeb.">
+        Get the most out of FlyWeb
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SEE_MORE_BOTTOM_SHEET_DESCRIPTION" desc="Description text for the setup list bottom sheet when set up tasks are still remaining.">
-        Complete these suggested actions below to get the most out of Chrome
+        Complete these suggested actions below to get the most out of FlyWeb
       </message>
       <message name="IDS_EDUCATIONAL_TIP_SEE_MORE_BOTTOM_SHEET_ACCESSIBILITY_CLOSED" desc="Accessibility string that describes that the setup list bottom sheet has closed.">
         Setup sheet closed
@@ -1429,7 +1426,7 @@
 
       <!-- Action confirmation dialog strings -->
       <message name="IDS_CONFIRMATION_STOP_SHOWING" desc="Text next to a checkbox asking if confirmation should not be shown again. Used for various tab operations.">
-        Don&apos;t ask again
+        Don't ask again
       </message>
 
       <!-- New Tab Page Customization strings -->
@@ -1455,7 +1452,7 @@
         Now you can customize your homepage
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_TIP_DESCRIPTION" desc="Description for the NTP theme tip bottom sheet.">
-        Make Chrome your own by choosing a custom theme
+        Make FlyWeb your own by choosing a custom theme
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_TIP_CUSTOMIZE_BUTTON" desc="Button text for the NTP theme tip bottom sheet to go to customization.">
         Customize my homepage
@@ -1494,10 +1491,10 @@
         New tab page appearance bottom sheet opened at half height
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_CHROME_COLORS_BOTTOM_SHEET_OPENED_FULL" desc="Accessibility string that describes the new tab page appearance bottom sheet is fully opened.">
-        Chrome colors bottom sheet opened at full height
+        FlyWeb colors bottom sheet opened at full height
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_CHROME_COLORS_BOTTOM_SHEET_OPENED_HALF" desc="Accessibility string that describes the new tab page appearance bottom sheet is fully opened.">
-        Chrome colors bottom sheet opened at half height
+        FlyWeb colors bottom sheet opened at half height
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_MAIN_BOTTOM_SHEET_CLOSED" desc="Accessibility string that describes a new tab page customization bottom sheet is closed">
         Customize your new tab page bottom sheet closed
@@ -1542,13 +1539,13 @@
         New tab page appearance bottom sheet
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_BOTTOM_SHEET_DEFAULT_OPTION" desc="Title of the default option in the new tab page customization theme bottom sheet">
-        Chrome default
+        FlyWeb default
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_BOTTOM_SHEET_UPLOAD_IMAGE_OPTION" desc="Title of the upload image option in the new tab page customization theme bottom sheet">
         Upload an image
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_BOTTOM_SHEET_CHROME_COLORS_OPTION" desc="Title of the chrome colors option in the new tab page customization theme bottom sheet">
-        Chrome colors
+        FlyWeb colors
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_BOTTOM_SHEET_THEME_COLLECTIONS_OPTION" desc="Title of the theme collections option in the new tab page customization theme bottom sheet">
         Theme collections
@@ -1565,8 +1562,8 @@
       <message name="IDS_NTP_CUSTOMIZATION_THEME_COLLECTIONS_DAILY_UPDATE" desc="Title of the toggle switch for updating theme collection background daily">
         Refresh daily
       </message>
-      <message name="IDS_NTP_CUSTOMIZATION_CHROME_COLORS_BOTTOM_SHEET" desc="Accessibility string to announce the currently displaying bottom sheet is the Chrome Colors bottom sheet." is_accessibility_with_no_ui="true">
-        Chrome Colors bottom sheet
+      <message name="IDS_NTP_CUSTOMIZATION_CHROME_COLORS_BOTTOM_SHEET" desc="Accessibility string to announce the currently displaying bottom sheet is the FlyWeb Colors bottom sheet." is_accessibility_with_no_ui="true">
+        FlyWeb Colors bottom sheet
       </message>
       <message name="IDS_NTP_CUSTOMIZATION_THEME_IMAGE_PREVIEW_PINCH_TO_RESIZE" desc="Text explaining the image could be resized by pinching it.">
         Pinch to resize
@@ -1583,31 +1580,31 @@
       <message name="IDS_NTP_CUSTOMIZATION_HINT_TO_TYPE_COLOR_HEX" desc="Hint in the edit box to ask users to type a color hex.">
         Type hex here
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_BLUE_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_BLUE_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Blue theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_AQUA_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_AQUA_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Aqua theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_GREEN_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_GREEN_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Green theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_VIRIDIAN_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_VIRIDIAN_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Viridian theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_CITRON_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_CITRON_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Citron theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_ORANGE_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_ORANGE_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Orange theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_ROSE_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_ROSE_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Rose theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_FUCHSIA_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_FUCHSIA_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Fuchsia theme
       </message>
-      <message name="IDS_ACCESSIBILITY_NTP_VIOLET_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the Chrome Colors bottom sheet.">
+      <message name="IDS_ACCESSIBILITY_NTP_VIOLET_COLOR_THEME" is_accessibility_with_no_ui="true" desc="Name of the color theme shown on the FlyWeb Colors bottom sheet.">
         Violet theme
       </message>
       <message name="IDS_ACCESSIBILITY_UPLOAD_IMAGE" is_accessibility_with_no_ui="true" desc="Accessibility string for the uploaded image option on the new tab page.">
@@ -1640,16 +1637,16 @@
       <!-- What's New page strings -->
       <!-- TODO(crbug.com/390190615): Make the strings translateable. -->
       <message name="IDS_WHATS_NEW_PAGE_TITLE" translateable="false" desc="Title of the what's new page.">
-        What&apos;s New
+        What's New
       </message>
       <message name="IDS_WHATS_NEW_PAGE_DESCRIPTION" translateable="false" desc="Description of the what's new page.">
-        What&apos;s New in Chrome
+        What's New in FlyWeb
       </message>
 
       <!-- Android Advanced Protection -->
       <message name="IDS_ADVANCED_PROTECTION_MESSAGE_ENABLED_TITLE" desc="Title of message to notify user that the Android-OS Advanced-Protection mode has been enabled">
         Advanced Protection is on                                                                  </message>
-      <message name="IDS_ADVANCED_PROTECTION_MESSAGE_DESCRIPTION" desc="Description of message to notify user that Android-OS Advanced-Protection mode has changed. Informs user that the Android OS setting affects some Chrome settings.">                                                   Some Chrome settings changed
+      <message name="IDS_ADVANCED_PROTECTION_MESSAGE_DESCRIPTION" desc="Description of message to notify user that Android-OS Advanced-Protection mode has changed. Informs user that the Android OS setting affects some FlyWeb settings.">                                                   Some FlyWeb settings changed
       </message>                                                                                   <message name="IDS_ADVANCED_PROTECTION_MESSAGE_PRIMARY_BUTTON" desc="Label of button. Tapping the button sends user to page with information about which settings have changed as a result of the Android-OS Advanced-Protection mode change.">
         Details                                                                                    </message>
       <message name="IDS_HTTPS_FIRST_MODE_ENFORCED_BY_ADVANCED_PROTECTION_WARNING" desc="Message displayed on https-first-settings page notifying the user that the setting is uneditable because the setting is controlled by the Android-OS-advanced-protection setting's 'on' state">                                                                                                    This setting remains on as long as you have Advanced Protection turned on in Android Settings.

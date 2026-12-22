@@ -36,6 +36,7 @@ found in the LICENSE file.
           app:iconSrc="@drawable/new_tab_icon"
           app:primaryText="@string/adaptive_toolbar_button_preference_new_tab"/>
 
+      <include layout="@layout/brave_adaptive_preference_buttons" />
       <org.chromium.components.browser_ui.widget.RadioButtonWithDescription
           android:id="@+id/adaptive_option_share"
           android:layout_width="match_parent"

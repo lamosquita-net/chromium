@@ -4,6 +4,7 @@
 
 package org.chromium.chrome.browser.bottombar;
 
+import org.chromium.chrome.browser.ui.bottombar.BraveBottomBarCoordinator;
 import android.content.ComponentCallbacks;
 import android.content.Context;
 import android.content.res.Configuration;
@@ -113,7 +114,7 @@ public class BottomBarContainerCoordinator
         mRequestLayerUpdateCallback = requestLayerUpdateCallback;
 
         mBottomBarCoordinator =
-                new BottomBarCoordinator(
+                new BraveBottomBarCoordinator(
                         bottomBarContainer,
                         actionRegistry,
                         themeColorProvider,

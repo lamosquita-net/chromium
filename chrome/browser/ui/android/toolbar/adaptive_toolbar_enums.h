@@ -49,8 +49,16 @@ enum class AdaptiveToolbarButtonVariant {
   kOpenInBrowser = 15,
   // Tab grouping action.
   kTabGrouping = 16,
+  // We have to use multiline patch since this enum is parsed by `java_cpp_enum.py`
+  kBookmarks = 17,
+  kHistory = 18,
+  kDownloads = 19,
+  kPlaylist = 20,
+  kLeo = 21,
+  kWallet = 22,
+  kNews = 23,
   // Glic button.
-  kGlic = 17,
+  kGlic = 24,
 
   kMaxValue = kGlic,
 };

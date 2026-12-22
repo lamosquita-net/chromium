@@ -147,7 +147,7 @@ public class SettingsUtils {
      * @param preference The preference to start from.
      * @param visiblePreferences The list to add visible preferences to.
      */
-    private static void addVisiblePreferences(
+    static void addVisiblePreferences(
             Preference preference, ArrayList<Preference> visiblePreferences) {
         visiblePreferences.add(preference);
         if (preference instanceof PreferenceGroup preferenceGroup) {

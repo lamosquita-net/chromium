@@ -47,7 +47,6 @@ public class LocationBarFocusScrimHandler {
     private final Context mContext;
     private final NonNullObservableSupplier<Integer> mTabStripHeightSupplier;
     private final Callback<Integer> mTabStripHeightChangeCallback;
-    private final BottomControlsStacker mBottomControlsStacker;
     private final SettableNonNullObservableSupplier<Boolean> mScrimVisibilitySupplier =
             ObservableSuppliers.createNonNull(false);
 
@@ -73,7 +72,6 @@ public class LocationBarFocusScrimHandler {
             BottomControlsStacker bottomControlsStacker) {
         mScrimManager = scrimManager;
         mLocationBarDataProvider = locationBarDataProvider;
-        mBottomControlsStacker = bottomControlsStacker;
         mContext = context;
         Callback<Boolean> visibilityChangeCallbackWrapper =
                 visible -> {
@@ -108,6 +106,7 @@ public class LocationBarFocusScrimHandler {
                     mScrimModel.set(ScrimProperties.TOP_MARGIN, newHeight);
                 };
         mTabStripHeightSupplier.addSyncObserverAndPostIfNonNull(mTabStripHeightChangeCallback);
+        mScrimModel.set(ScrimProperties.AFFECTS_NAVIGATION_BAR, true);
     }
 
 
@@ -129,9 +128,7 @@ public class LocationBarFocusScrimHandler {
             scrimColor = mLightScrimColor;
         }
         mScrimModel.set(ScrimProperties.BACKGROUND_COLOR, scrimColor);
-        mScrimModel.set(
-                ScrimProperties.BOTTOM_MARGIN,
-                mBottomControlsStacker.getHeightFromLayerToBottom(LayerType.BOTTOM_CHIN));
+        mScrimModel.set(ScrimProperties.BOTTOM_MARGIN, 0);
     }
 
     /** Controls the visibility of scrim overlay. */

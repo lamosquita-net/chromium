@@ -527,6 +527,7 @@ class AppMenu implements OnKeyListener {
             }
         }
 
+        if (this instanceof BraveAppMenu) ((BraveAppMenu) this).updatePopup(popup, isByPermanentButton);
         int popupHeight = calculateMenuHeight();
         popup.setHeight(popupHeight);
 

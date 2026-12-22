@@ -2,7 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "build/build_config.h"
+
+// FlyWeb A1: as brave-core 1.98.63 (its chromium_src wrapper, inlined here so
+// the desktop object stays identical). On Android the built-in backend needs
+// the desktop values of syncer::SyncService::UserActionableError.
+#if BUILDFLAG(IS_ANDROID)
+#define kNeedsUPMBackendUpgrade                            \
+  kNeedsSettingsConfirmation = 7, kUnrecoverableError = 8, \
+  kNeedsUPMBackendUpgrade
+#include "components/sync/service/sync_service.h"
+#undef kNeedsUPMBackendUpgrade
+#endif  // BUILDFLAG(IS_ANDROID)
+
 #include "components/password_manager/core/browser/password_store/password_store_built_in_backend.h"
+
 
 #include "base/functional/bind.h"
 #include "base/memory/scoped_refptr.h"
@@ -86,7 +100,7 @@ bool ShouldForwardSyncErrorToStore(
     case SyncError::kTrustedVaultRecoverabilityDegradedForPasswords:
     case SyncError::kTrustedVaultRecoverabilityDegradedForEverything:
     case SyncError::kBookmarksLimitExceeded:
-#if BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID)
     case SyncError::kDeviceManagementError:
       // TODO(crbug.com/539816393): Update this case if it needs to block saving
 #endif  // BUILDFLAG(IS_IOS)
@@ -120,7 +134,7 @@ SyncErrorToBackendError(syncer::SyncService::UserActionableError error) {
     case SyncError::kBookmarksLimitExceeded:
     case SyncError::kTrustedVaultRecoverabilityDegradedForPasswords:
     case SyncError::kTrustedVaultRecoverabilityDegradedForEverything:
-#if BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID)
     case SyncError::kDeviceManagementError:
 #endif  // BUILDFLAG(IS_IOS)
 
@@ -174,7 +188,7 @@ ActionableError SyncErrorToActionableError(
 #endif
     case SyncError::kNeedsClientUpgrade:
     case SyncError::kBookmarksLimitExceeded:
-#if BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID)
     case SyncError::kDeviceManagementError:
 #endif  // BUILDFLAG(IS_IOS)
       return ActionableError::kInactionable;

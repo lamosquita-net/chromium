@@ -37,7 +37,7 @@ public class SuggestionsDependencyFactory {
     }
 
     public MostVisitedSites createMostVisitedSites(Profile profile) {
-        return new MostVisitedSitesBridge(profile);
+        return new org.chromium.chrome.browser.suggestions.mostvisited.BraveMostVisitedSites(profile);
     }
 
     public LargeIconBridge createLargeIconBridge(Profile profile) {

@@ -54,7 +54,14 @@ class HeaderModificationDelegateImpl : public HeaderModificationDelegate {
 #endif
 
  private:
+#if BUILDFLAG(IS_ANDROID)
+  // FlyWeb A1: as in brave-core 1.98.63 (Android only).
+  // https://issues.chromium.org/issues/428146684
+  raw_ptr<Profile, DisableDanglingPtrDetection> profile_;
+#else
   raw_ptr<Profile> profile_;
+#endif
+
   scoped_refptr<content_settings::CookieSettings> cookie_settings_;
 
 #if BUILDFLAG(IS_ANDROID)

@@ -628,9 +628,10 @@ void PasswordManager::RegisterProfilePrefs(
   registry->RegisterIntegerPref(prefs::kTotalPasswordsAvailableForProfile, 0);
   registry->RegisterIntegerPref(prefs::kPasswordRemovalReasonForAccount, 0);
   registry->RegisterIntegerPref(prefs::kPasswordRemovalReasonForProfile, 0);
-#if !BUILDFLAG(IS_ANDROID)
+  // FlyWeb A1: also on Android, as brave-core 1.98.63 (the local password
+  // store uses it there).
   registry->RegisterBooleanPref(prefs::kClearingUndecryptablePasswords, false);
-#endif
+
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
     BUILDFLAG(IS_IOS)

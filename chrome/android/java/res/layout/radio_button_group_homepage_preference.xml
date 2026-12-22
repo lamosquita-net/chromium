@@ -36,6 +36,7 @@ found in the LICENSE file.
         android:layout_height="wrap_content"
         app:primaryText="@string/options_homepage_chrome_homepage"
         app:backgroundStyle="none" />
+    <include layout="@layout/brave_homepage_mobile_bookmarks_button" />
 
     <org.chromium.components.browser_ui.widget.RadioButtonWithEditText
         android:id="@+id/radio_button_uri_edit"

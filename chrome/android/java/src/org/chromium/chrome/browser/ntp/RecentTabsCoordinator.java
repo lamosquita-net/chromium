@@ -75,10 +75,12 @@ public class RecentTabsCoordinator
         mRecentTabsManager = recentTabsManager;
 
         mRecentTabsManager.setUpdatedCallback(this::onUpdated);
+        org.chromium.base.task.PostTask.postTask(
+                org.chromium.base.task.TaskTraits.UI_DEFAULT, mRecentTabsManager::syncStateChanged);
         LayoutInflater inflater = LayoutInflater.from(activity);
 
         ContextMenuManager contextMenuManager =
-                new ContextMenuManager(
+                new org.chromium.chrome.browser.native_page.BraveContextMenuManager(
                         navigationDelegate, this, mActivity::closeContextMenu, "RecentTabs");
 
         mView = (ViewGroup) inflater.inflate(R.layout.recent_tabs_page, parent, false);

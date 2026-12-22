@@ -111,7 +111,7 @@ public class ShortcutHelper {
                 // Encoding {@link icon} as a string and computing the mac are expensive.
 
                 // Encode the icon as a base64 string (Launcher drops Bitmaps in the Intent).
-                String encodedIcon = BitmapHelper.encodeBitmapAsString(icon);
+                String encodedIcon = BravePwaShortcutIconHelper.encodeDownscaledBitmapAsString(icon);
 
                 // TODO(http://crbug.com/40097069): Use action which does not require mac on O+
                 Intent shortcutIntent =

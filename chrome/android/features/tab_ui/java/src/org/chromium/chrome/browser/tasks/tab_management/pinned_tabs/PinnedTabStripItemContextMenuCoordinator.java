@@ -257,7 +257,7 @@ public class PinnedTabStripItemContextMenuCoordinator
                 profile.isOffTheRecord() ? null : TabGroupSyncServiceFactory.getForProfile(profile);
         CollaborationService collaborationService =
                 CollaborationServiceFactory.getForProfile(profile);
-        return new PinnedTabStripItemContextMenuCoordinator(
+        return new BravePinnedTabStripItemContextMenuCoordinator(
                 activity,
                 profile,
                 tabBookmarkerSupplier,

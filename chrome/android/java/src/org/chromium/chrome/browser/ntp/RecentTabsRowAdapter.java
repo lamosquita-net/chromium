@@ -1107,8 +1107,7 @@ public class RecentTabsRowAdapter extends BaseExpandableListAdapter {
         if (mRecentTabsManager.shouldShowPromo()) {
             addGroup(new SigninPromoGroup());
         } else {
-            boolean recentlyClosedGroupIsOnlyHeader =
-                    mRecentlyClosedTabsGroup.getChildrenCount() == 1;
+            boolean recentlyClosedGroupIsOnlyHeader = false;
             if (recentlyClosedGroupIsOnlyHeader) {
                 addGroup(new EmptyStatePromoGroup());
             }

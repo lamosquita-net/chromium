@@ -185,7 +185,7 @@ public class TabContextMenuCoordinator extends TabStripReorderingHelper<AnchorIn
     private final @Nullable Runnable mOnMenuDismissedCallback;
     private @Nullable ExtensionTabContextMenuBridge mExtensionTabContextMenuBridge;
 
-    private TabContextMenuCoordinator(
+    protected TabContextMenuCoordinator(
             Supplier<TabModel> tabModelSupplier,
             @Nullable TabGroupListBottomSheetCoordinator tabGroupListBottomSheetCoordinator,
             TabGroupCreationCallback tabGroupCreationCallback,
@@ -291,7 +291,7 @@ public class TabContextMenuCoordinator extends TabStripReorderingHelper<AnchorIn
         CollaborationService collaborationService =
                 CollaborationServiceFactory.getForProfile(profile);
 
-        return new TabContextMenuCoordinator(
+        return new BraveTabContextMenuCoordinator(
                 tabModelSupplier,
                 tabGroupListBottomSheetCoordinator,
                 tabGroupCreationCallback,

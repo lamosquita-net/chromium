@@ -306,7 +306,7 @@ public class TileGroup implements MostVisitedSites.Observer {
             new TileSetupDelegate() {
                 @Override
                 public TileInteractionDelegate createInteractionDelegate(Tile tile, View view) {
-                    return new TileInteractionDelegateImpl(
+                    return new BraveTileInteractionDelegateImpl(
                             mContextMenuManager,
                             mTileGroupDelegate,
                             mTileDragDelegate,

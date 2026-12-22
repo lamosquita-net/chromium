@@ -84,6 +84,7 @@ public class VersionInfo {
      * @return The version number.
      */
     public static String getProductVersion() {
+        if (true) return VersionConstants.PRODUCT_VERSION;
         return ApkInfo.getPackageVersionName();
     }
 

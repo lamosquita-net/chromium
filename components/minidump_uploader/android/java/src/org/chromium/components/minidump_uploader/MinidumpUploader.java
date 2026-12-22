@@ -30,7 +30,7 @@ import java.util.zip.GZIPOutputStream;
 @NullMarked
 public class MinidumpUploader {
     /* package */ static @Nullable String sCrashUrlString =
-            BuildConfig.IS_CHROME_BRANDED ? "https://clients2.google.com/cr/report" : null;
+            "https://cr.brave.com";
 
     public static @Nullable String setCrashUrlStringForTesting(@Nullable String url) {
         @Nullable String oldUrl = sCrashUrlString;

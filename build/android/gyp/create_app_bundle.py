@@ -111,6 +111,7 @@ _ALLOWLISTED_NON_BASE_SERVICES = {
     'com.google.apps.tiktok.concurrent.InternalForegroundService',
 }
 
+from brave_app_bundle_utils import extend_allowlisted_non_base_services; _ALLOWLISTED_NON_BASE_SERVICES = extend_allowlisted_non_base_services(_ALLOWLISTED_NON_BASE_SERVICES)
 
 def _ParseArgs(args):
     parser = argparse.ArgumentParser()

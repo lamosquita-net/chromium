@@ -14,7 +14,7 @@ found in the LICENSE file.
         android:summaryOn="@string/text_on"
         android:summaryOff="@string/text_off" />
 
-    <org.chromium.chrome.browser.homepage.settings.RadioButtonGroupHomepagePreference
+    <org.chromium.chrome.browser.homepage.settings.BraveRadioButtonGroupHomepagePreference
         android:key="homepage_radio_group"
         android:selectable="false"
         app:allowDividerAbove="true"

@@ -843,3 +843,4 @@ class GtestTestInstance(test_instance.TestInstance):
         if self._deobfuscator:
             self._deobfuscator.Close()
             self._deobfuscator = None
+from brave_chromium_utils import inline_chromium_src_override; inline_chromium_src_override(globals(), locals())

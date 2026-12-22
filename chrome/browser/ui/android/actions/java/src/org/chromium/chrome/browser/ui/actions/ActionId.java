@@ -23,6 +23,8 @@ import java.lang.annotation.Target;
     ActionId.NEW_TAB,
     ActionId.GLIC,
     ActionId.AI_MODE,
+    ActionId.BRAVE_BOOKMARK,
+    ActionId.BRAVE_SEARCH,
 })
 @Retention(RetentionPolicy.SOURCE)
 @Target(ElementType.TYPE_USE)
@@ -36,4 +38,6 @@ public @interface ActionId {
     int NEW_TAB = 4;
     int GLIC = 5;
     int AI_MODE = 6;
+    int BRAVE_BOOKMARK = 100;
+    int BRAVE_SEARCH = 101;
 }

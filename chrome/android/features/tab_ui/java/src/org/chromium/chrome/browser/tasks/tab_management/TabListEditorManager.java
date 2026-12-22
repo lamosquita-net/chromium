@@ -59,7 +59,7 @@ public class TabListEditorManager {
     private final Supplier<@Nullable TabGroupUiActionHandler> mTabGroupUiActionHandlerSupplier;
 
     private @Nullable TabListEditorCoordinator mTabListEditorCoordinator;
-    private @Nullable List<TabListEditorAction> mTabListEditorActions;
+    protected @Nullable List<TabListEditorAction> mTabListEditorActions;
 
     /**
      * @param activity The current activity.

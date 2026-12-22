@@ -12,6 +12,7 @@
 namespace chrome {
 
 std::string GetChannelName(WithExtendedStable with_extended_stable) {
+  if (GetChannel() == version_info::Channel::CANARY) return "nightly";
   switch (GetChannel()) {
     case version_info::Channel::UNKNOWN: return "unknown";
     case version_info::Channel::CANARY: return "canary";

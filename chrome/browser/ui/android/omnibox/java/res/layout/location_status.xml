@@ -24,7 +24,7 @@ found in the LICENSE file.
     StatusView acts as a single focusable group. This improves accessibility
     screen reading behavior.
     -->
-    <org.chromium.chrome.browser.omnibox.status.StatusView
+    <org.chromium.chrome.browser.omnibox.status.BraveStatusView
         android:id="@+id/location_bar_status"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/location_bar_height"
@@ -86,6 +86,6 @@ found in the LICENSE file.
             android:visibility="gone"
             android:focusable="false"/>
 
-    </org.chromium.chrome.browser.omnibox.status.StatusView>
+    </org.chromium.chrome.browser.omnibox.status.BraveStatusView>
 
 </merge>

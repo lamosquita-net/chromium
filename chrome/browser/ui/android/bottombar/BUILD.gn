@@ -33,6 +33,7 @@ android_library("config_java") {
   sources = [ "java/src/org/chromium/chrome/browser/ui/bottombar/BottomBarConfigUtils.java" ]
   deps = [
     "//base:build_info_java",
+    "//brave/browser/ui/android/bottombar:prefs_java",
     "//build/android:build_java",
     "//chrome/browser/flags:java",
     "//chrome/browser/preferences:java",
@@ -58,6 +59,7 @@ android_library("metrics_java") {
 
 android_library("java") {
   sources = [
+    "//brave/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BraveBottomBarButtonManager.java",
     "java/src/org/chromium/chrome/browser/ui/bottombar/AiModeActionCoordinator.java",
     "java/src/org/chromium/chrome/browser/ui/bottombar/AppMenuActionButtonBinder.java",
     "java/src/org/chromium/chrome/browser/ui/bottombar/BottomBar.java",

@@ -58,7 +58,7 @@ public class TabGroupsPaneFactory {
         LazyOneshotSupplier<TabModel> tabModelSupplier =
                 LazyOneshotSupplier.fromSupplier(
                         () -> tabModelSelector.getModel(/* incognito= */ false));
-        return new TabGroupsPane(
+        return new BraveTabGroupsPane(
                 context,
                 tabModelSupplier,
                 onToolbarAlphaChange,

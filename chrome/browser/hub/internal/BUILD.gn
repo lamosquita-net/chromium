@@ -113,6 +113,7 @@ android_library("java") {
     "//ui/edge_to_edge:java",
     "//url:url_java",
   ]
+  deps += brave_browser_hub_internal_java_deps
 }
 
 android_resources("java_resources") {

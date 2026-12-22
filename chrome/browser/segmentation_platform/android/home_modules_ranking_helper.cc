@@ -50,6 +50,7 @@ static void JNI_HomeModulesRankingHelper_GetClassificationResult(
   segmentation_platform::home_modules::HomeModulesCardRegistry* registry =
       segmentation_platform::SegmentationPlatformServiceFactory::
           GetHomeModulesCardRegistry(profile);
+  BRAVE_JNI_HOME_MODULES_RANKING_HELPER_GET_CLASSIFICATION_RESULT
   scoped_refptr<segmentation_platform::InputContext> native_input_context =
       segmentation_platform::InputContextAndroid::ToNativeInputContext(
           env, input_context);
@@ -70,6 +71,7 @@ static void JNI_HomeModulesRankingHelper_NotifyCardShown(
   segmentation_platform::home_modules::HomeModulesCardRegistry* registry =
       segmentation_platform::SegmentationPlatformServiceFactory::
           GetHomeModulesCardRegistry(profile);
+  BRAVE_JNI_HOME_MODULES_RANKING_HELPER_NOTIFY_CARD_SHOWN
   registry->NotifyCardShown(card_label.c_str());
 }
 
@@ -80,6 +82,7 @@ static void JNI_HomeModulesRankingHelper_NotifyCardInteracted(
   segmentation_platform::home_modules::HomeModulesCardRegistry* registry =
       segmentation_platform::SegmentationPlatformServiceFactory::
           GetHomeModulesCardRegistry(profile);
+  BRAVE_JNI_HOME_MODULES_RANKING_HELPER_NOTIFY_CARD_INTERACTED
   registry->NotifyCardInteracted(card_label.c_str());
 }
 

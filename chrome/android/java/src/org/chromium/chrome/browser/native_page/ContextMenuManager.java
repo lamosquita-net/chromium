@@ -47,6 +47,7 @@ import java.lang.annotation.RetentionPolicy;
  */
 @NullMarked
 public class ContextMenuManager {
+    protected void customizeMenuModel(MVCListAdapter.ModelList menuModel, Delegate delegate) {}
     @IntDef({
         ContextMenuItemId.SEARCH,
         ContextMenuItemId.OPEN_IN_NEW_TAB,
@@ -272,6 +273,7 @@ public class ContextMenuManager {
             menuModel.add(builder.build());
         }
 
+        customizeMenuModel(menuModel, delegate);
         if (menuModel.isEmpty()) {
             return false;
         }

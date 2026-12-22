@@ -90,7 +90,7 @@ public class TabSwitcherActionMenuCoordinator {
             MonotonicObservableSupplier<TabModelSelector> tabModelSelectorSupplier,
             TabWindowManager tabWindowManager) {
         return createOnLongClickListener(
-                new TabSwitcherActionMenuCoordinator(
+                new BraveTabSwitcherActionMenuCoordinator(
                         profile, tabModelSelectorSupplier, tabWindowManager),
                 profile,
                 onItemClicked);

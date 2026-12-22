@@ -9,6 +9,7 @@ import android.content.Context;
 import org.chromium.base.DeviceInfo;
 import org.chromium.build.annotations.NullMarked;
 import org.chromium.chrome.browser.flags.ChromeFeatureList;
+import org.chromium.chrome.browser.ui.bottombar.BraveBottomBarUserPrefs;
 import org.chromium.ui.base.DeviceFormFactor;
 
 /** Utility class for determining the configuration of the toolbar variations. */
@@ -59,6 +60,7 @@ public final class ToolbarVariationUtils {
      * behavior only for phone form factors when the Android Bottom Bar feature is enabled.
      */
     public static boolean isToolbarUiRefactorEnabled(Context context) {
+        if (!BraveBottomBarUserPrefs.isBottomBarEnabled()) return false;
         return !DeviceFormFactor.isNonMultiDisplayContextOnTablet(context)
                 && !DeviceInfo.isAutomotive()
                 && ChromeFeatureList.sAndroidBottomBar.isEnabled();

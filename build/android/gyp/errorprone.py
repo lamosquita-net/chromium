@@ -36,6 +36,8 @@ CHROMIUM_PLUGIN_TESTONLY_WARNINGS_TO_DISABLE = [
 
 # Full list of checks: https://errorprone.info/bugpatterns
 ERRORPRONE_WARNINGS_TO_DISABLE = [
+    'AlreadyChecked',
+    'UnnecessaryParentheses',
     # High priority to enable in non-tests:
     'StaticAssignmentInConstructor',
     # CheckReturnValue: See note below about enabling via -Xep.

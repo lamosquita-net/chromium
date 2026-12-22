@@ -380,6 +380,11 @@ public class TileRenderer {
         tileView.setOnKeyListener(
                 (View view, int keyCode, KeyEvent event) ->
                         TileUtils.isCustomTileSwapKeyCombo(keyCode, event));
+        tileView.setOnLongClickListener(
+                (View v) -> {
+                    org.chromium.chrome.browser.ntp.BraveNtpWidgetMenu.show(v);
+                    return true;
+                });
         return tileView;
     }
 

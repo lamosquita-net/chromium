@@ -263,6 +263,7 @@ public class ChromeContextMenuPopulator implements ContextMenuPopulator {
             Action.CREATE_QR_CODE,
             Action.ASK_GEMINI,
             Action.ASK_GEMINI_IMAGE,
+            Action.COPY_CLEAN_LINK,
         })
         @Retention(RetentionPolicy.SOURCE)
         public @interface Action {
@@ -327,7 +328,8 @@ public class ChromeContextMenuPopulator implements ContextMenuPopulator {
             int CREATE_QR_CODE = 58;
             int ASK_GEMINI = 59;
             int ASK_GEMINI_IMAGE = 60;
-            int NUM_ENTRIES = 61;
+            int COPY_CLEAN_LINK = 61;
+            int NUM_ENTRIES = COPY_CLEAN_LINK + 1;
         }
 
         // LINT.ThenChange(/tools/metrics/histograms/enums.xml:ContextMenuOptionAndroid)
@@ -700,6 +702,7 @@ public class ChromeContextMenuPopulator implements ContextMenuPopulator {
             if (!MailTo.isMailTo(mParams.getLinkUrl().getSpec())
                     && !UrlUtilities.isTelScheme(mParams.getLinkUrl())) {
                 linkGroup.add(createListItem(Item.COPY_LINK_ADDRESS));
+                linkGroup.add(createListItem(Item.COPY_CLEAN_LINK));
                 if (!mParams.getLinkText().trim().isEmpty() && !mParams.isImage()) {
                     linkGroup.add(createListItem(Item.COPY_LINK_TEXT));
                 }

@@ -139,7 +139,7 @@ class EnhancedTargetDevicePickerView extends BottomSheetListViewBase {
         height += paddingTop + sendButtonHeight + paddingBottom;
         boolean isDesktop = getBottomSheetController().isLargeFormFactorUiEnabled(this);
         if (!forHalfState || isDesktop) {
-            height += getElementHeightWithMarginsPx(mManageDevicesBlock);
+            height += 0;  // Never showing the footer
         }
         return height;
     }
@@ -295,6 +295,7 @@ class EnhancedTargetDevicePickerView extends BottomSheetListViewBase {
      * Updates the visibility of the manage devices footer block if it differs from current state.
      */
     private void updateManageDevicesVisibility(boolean visible) {
+        if (visible) return;
         int visibility = visible ? View.VISIBLE : View.GONE;
         if (mManageDevicesBlock.getVisibility() == visibility) return;
         mManageDevicesBlock.setVisibility(visibility);

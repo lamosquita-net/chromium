@@ -27,7 +27,7 @@ import org.chromium.build.annotations.NullMarked;
 public class ForegroundServiceUtils {
     private static final String TAG = "ForegroundService";
 
-    private ForegroundServiceUtils() {}
+    public ForegroundServiceUtils() {}
 
     /** Gets the singleton instance of ForegroundServiceUtils. */
     public static ForegroundServiceUtils getInstance() {

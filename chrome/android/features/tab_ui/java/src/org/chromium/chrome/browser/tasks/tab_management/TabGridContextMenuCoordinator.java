@@ -124,7 +124,7 @@ public class TabGridContextMenuCoordinator extends TabOverflowMenuCoordinator<@T
         CollaborationService collaborationService =
                 CollaborationServiceFactory.getForProfile(profile);
 
-        return new TabGridContextMenuCoordinator(
+        return new BraveTabGridContextMenuCoordinator(
                 activity,
                 tabBookmarkerSupplier,
                 profile,

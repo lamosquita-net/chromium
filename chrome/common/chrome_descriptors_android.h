@@ -33,6 +33,7 @@ enum {
   // DFMs with native resources typically do not share file descriptors with
   // child processes. Hence no corresponding *PakDescriptor is defined.
   kAndroidMinidumpDescriptor,
+  kBraveResourcesPakDescriptor,
 };
 
 #endif  // CHROME_COMMON_CHROME_DESCRIPTORS_ANDROID_H_

@@ -124,7 +124,7 @@ public class IncognitoTabSwitcherPane extends TabSwitcherPaneBase {
     /** Not safe to use until initWithNative. */
     private final Supplier<TabModel> mIncognitoTabModelSupplier;
 
-    private final ResourceButtonData mReferenceButtonData;
+    protected ResourceButtonData mReferenceButtonData;
     private final FullButtonData mEnabledNewTabButtonData;
     private final FullButtonData mDisabledNewTabButtonData;
 

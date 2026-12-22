@@ -310,6 +310,7 @@ public class BottomBarView extends LinearLayout {
                 return mHomeContainer;
             case ActionId.GLIC:
             case ActionId.AI_MODE:
+            case ActionId.BRAVE_BOOKMARK:
                 return mExtraContainer;
             case ActionId.NEW_TAB:
                 return mNewTabContainer;

@@ -278,6 +278,21 @@ class BookmarkBridge : public ProfileObserver,
   reading_list::ReadingListManager*
   GetAccountReadingListManagerIfAvailableForTesting();
 
+  void ImportBookmarks(
+      JNIEnv* env,
+      const base::android::JavaRef<jobject>& obj,
+      const base::android::JavaRef<jobject>& java_window,
+      const base::android::JavaRef<jstring>& import_file_path);
+  void OnParseFinished(
+      user_data_importer::BookmarkParser::BookmarkParsingResult result);
+  base::SequenceBound<user_data_importer::ContentBookmarkParser>
+      bookmark_parser_;
+  void ExportBookmarks(
+      JNIEnv* env,
+      const base::android::JavaRef<jobject>& obj,
+      const base::android::JavaRef<jobject>& java_window,
+      const base::android::JavaRef<jstring>& export_file_path);
+
  private:
   base::android::ScopedJavaLocalRef<jobject> CreateJavaBookmark(
       const bookmarks::BookmarkNode* node);

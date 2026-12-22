@@ -201,7 +201,7 @@ public class TabSwitcherPaneFactory {
         Supplier<TabModel> tabModelSupplier = () -> tabModelSelector.getModel(isIncognito);
         TabSwitcherPaneBase pane =
                 isIncognito
-                        ? new IncognitoTabSwitcherPane(
+                        ? new BraveIncognitoTabSwitcherPane(
                                 activity,
                                 factory,
                                 tabModelSupplier,

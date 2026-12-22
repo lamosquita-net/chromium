@@ -110,7 +110,7 @@ public class BookmarkManagerOpenerImpl implements BookmarkManagerOpener {
         Intent intent =
                 new Intent(
                         activity == null ? ContextUtils.getApplicationContext() : activity,
-                        BookmarkActivity.class);
+                        org.chromium.chrome.browser.app.bookmarks.BraveBookmarkActivity.class);
         ProfileIntentUtils.addProfileToIntent(profile, intent);
         intent.setData(Uri.parse(url));
         if (activity != null) {

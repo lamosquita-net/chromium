@@ -212,6 +212,9 @@ public class GeolocationHeader {
 
     private static @HeaderState int geoHeaderStateForDse(
             Profile profile, TemplateUrlService templateService) {
+        if (!templateService.hasNativeService()) {
+            return HeaderState.UNSUITABLE_URL;
+        }
         return geoHeaderStateForUrl(
                 profile, templateService, templateService.getUrlForSearchQuery(DUMMY_URL_QUERY));
     }
@@ -225,6 +228,7 @@ public class GeolocationHeader {
 
             // Only send X-Geo to search engines associated with the current profile.
             if (profile == null || service == null) return HeaderState.UNSUITABLE_URL;
+            if (!service.hasNativeService()) return HeaderState.UNSUITABLE_URL;
 
             // Only send X-Geo in normal mode.
             if (profile.isOffTheRecord()) return HeaderState.INCOGNITO;

@@ -269,6 +269,9 @@ source_set("impl") {
     ]
     deps += [
       "//chrome/browser/autofill/android:jni_headers",
+      # FlyWeb A1: brave/chromium_src/.../autofill_client_provider.cc calls BraveAutofillClientProviderUtils.
+      "//brave/browser/autofill/android:jni_headers",
+
       "//chrome/browser/keyboard_accessory/android",
       "//chrome/browser/keyboard_accessory/android:impl",
       "//chrome/browser/touch_to_fill/autofill/android",

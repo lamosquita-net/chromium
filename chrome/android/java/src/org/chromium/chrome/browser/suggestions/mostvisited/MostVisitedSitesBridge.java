@@ -33,7 +33,10 @@ public class MostVisitedSitesBridge implements MostVisitedSites {
      * @param profile The profile for which to fetch most visited sites.
      */
     public MostVisitedSitesBridge(Profile profile) {
-        boolean enableCustomLinks = ChromeFeatureList.sMostVisitedTilesCustomization.isEnabled();
+        this(profile, ChromeFeatureList.sMostVisitedTilesCustomization.isEnabled());
+    }
+
+    MostVisitedSitesBridge(Profile profile, boolean enableCustomLinks) {
         mNativeMostVisitedSitesBridge =
                 MostVisitedSitesBridgeJni.get().init(profile, enableCustomLinks);
     }

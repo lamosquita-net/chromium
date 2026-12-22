@@ -29,7 +29,7 @@ import java.util.function.Supplier;
  * current window only.
  */
 @NullMarked
-public final class TabGroupSyncControllerImpl
+public class TabGroupSyncControllerImpl
         implements TabGroupSyncController, TabGroupUiActionHandler {
     /**
      * A delegate in helping out with creating and navigating tabs in response to remote updates

@@ -439,6 +439,7 @@ public class MediaSessionHelper implements MediaImageCallback {
                 new WebContentsObserver(webContents) {
                     @Override
                     public void didFinishNavigationInPrimaryMainFrame(NavigationHandle navigation) {
+                        if (navigation.hasCommitted() && !navigation.isSameDocument() && mMediaSessionObserver != null) mMediaSessionObserver.mediaSessionDocumentChanged();
                         if (!navigation.hasCommitted() || navigation.isSameDocument()) {
                             return;
                         }

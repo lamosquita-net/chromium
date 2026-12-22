@@ -2,11 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//extensions/buildflags/buildflags.gni")
 import("//build/config/android/rules.gni")
 import("//build/config/chrome_build.gni")
 import("//third_party/jni_zero/jni_zero.gni")
 
-assert(is_desktop_android)
+assert(is_android && enable_extensions_core)
 
 # Android C++ extension windowing internals.
 #

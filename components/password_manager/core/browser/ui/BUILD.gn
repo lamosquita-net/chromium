@@ -70,7 +70,7 @@ source_set("ui") {
     "//url",
   ]
 
-  if (!is_android) {
+  if (!is_android) {} if (true) {
     sources += [
       "reuse_check_utility.cc",
       "reuse_check_utility.h",

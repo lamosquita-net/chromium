@@ -51,7 +51,7 @@ void SetSharedPrefForSettingsContentProvider(bool uses_platform_autofill) {
 AndroidAutofillAvailabilityStatus GetAndroidAutofillAvailabilityStatus(
     PrefService& prefs) {
   return static_cast<AndroidAutofillAvailabilityStatus>(
-      Java_AutofillClientProviderUtils_getAndroidAutofillFrameworkAvailability(
+      Java_BraveAutofillClientProviderUtils_getAndroidAutofillFrameworkAvailability(
           base::android::AttachCurrentThread(), &prefs));
 }
 #endif  // BUILDFLAG(IS_ANDROID)

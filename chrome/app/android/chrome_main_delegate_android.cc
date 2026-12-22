@@ -55,11 +55,11 @@ std::optional<int> ChromeMainDelegateAndroid::BasicStartupComplete() {
   base::android::PreFreezeBackgroundMemoryTrimmer::SetDelegate(
       std::make_unique<ChromePreFreezeDelegate>());
 
-  return ChromeMainDelegate::BasicStartupComplete();
+  return BraveMainDelegate::BasicStartupComplete();
 }
 
 void ChromeMainDelegateAndroid::PreSandboxStartup() {
-  ChromeMainDelegate::PreSandboxStartup();
+  BraveMainDelegate::PreSandboxStartup();
 
   // PoissonAllocationSampler's TLS slots need to be set up before
   // MainThreadStackSamplingProfiler, which can allocate TLS slots of its own.
