@@ -29,8 +29,10 @@ import java.util.zip.GZIPOutputStream;
  */
 @NullMarked
 public class MinidumpUploader {
-    /* package */ static @Nullable String sCrashUrlString =
-            "https://cr.brave.com";
+    // FlyWeb A1: no crash server, as on desktop (empty upload URL in crash_reporter_client.cc).
+    // Without a URL, upload() fails before opening any connection. This backs up
+    // BraveHttpURLConnectionFactoryImpl, which also refuses to open one.
+    /* package */ static @Nullable String sCrashUrlString = null;
 
     public static @Nullable String setCrashUrlStringForTesting(@Nullable String url) {
         @Nullable String oldUrl = sCrashUrlString;
