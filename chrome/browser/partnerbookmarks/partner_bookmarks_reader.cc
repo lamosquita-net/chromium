@@ -214,7 +214,9 @@ void PartnerBookmarksReader::GetFaviconImpl(const GURL& page_url,
     return;
   }
 
-  GetFaviconFromCacheOrServer(page_url, fallback_to_server,
+  // FlyWeb A1: partner bookmark favicons come from the local cache only, never
+  // from Google's favicon server, whatever the Java side asks for.
+  GetFaviconFromCacheOrServer(page_url, /*fallback_to_server=*/false,
                               false /* from_server */, desired_favicon_size_px,
                               std::move(callback));
 }
