@@ -14,9 +14,6 @@ import org.chromium.build.annotations.Nullable;
 import org.chromium.chrome.browser.search_engines.R;
 import org.chromium.chrome.browser.ui.favicon.FaviconUtils;
 import org.chromium.components.favicon.LargeIconBridge;
-import org.chromium.components.favicon.LargeIconBridge.GoogleFaviconServerCallback;
-import org.chromium.components.favicon.LargeIconBridge.LargeIconCallback;
-import org.chromium.net.NetworkTrafficAnnotationTag;
 import org.chromium.ui.modelutil.PropertyModel;
 import org.chromium.ui.modelutil.PropertyModel.WritableObjectPropertyKey;
 import org.chromium.url.GURL;
@@ -26,37 +23,6 @@ import java.util.Map;
 /** Utilities for fetching search engine icons. */
 @NullMarked
 public class SearchEngineIconUtils {
-    private static final NetworkTrafficAnnotationTag TRAFFIC_ANNOTATION =
-            NetworkTrafficAnnotationTag.createComplete(
-                    "search_engine_adapter",
-                    """
-                    semantics {
-                        sender: 'SearchEngineAdapter'
-                        description: 'Sends a request to a Google server to retrieve the favicon bitmap.'
-                        trigger:
-                            'A request is sent when the user opens search engine settings and Chrome does '
-                            'not have a favicon.'
-                        data: 'Search engine URL and desired icon size.'
-                        destination: GOOGLE_OWNED_SERVICE
-                        internal {
-                            contacts {
-                                email: 'chrome-signin-team@google.com'
-                            }
-                            contacts {
-                                email: 'triploblastic@google.com'
-                            }
-                        }
-                        user_data {
-                            type: NONE
-                        }
-                        last_reviewed: '2023-12-04'
-                    }
-                    policy {
-                        cookies_allowed: NO
-                        policy_exception_justification: 'Not implemented.'
-                        setting: 'This feature cannot be disabled by settings.'
-                    }\
-                    """);
 
     /**
      * Updates the provided ImageView with the Search Engine icon. It checks the cache (if exists),
@@ -81,14 +47,13 @@ public class SearchEngineIconUtils {
             return;
         }
 
-        // Use a placeholder image while trying to fetch the logo.
+        // FlyWeb A1: no network for logos (Google's favicon server, t0.gstatic.com). Engines without
+        // a built-in icon keep the generic favicon.
         int uiElementSizeInPx =
                 context.getResources().getDimensionPixelSize(R.dimen.search_engine_favicon_size);
         logoView.setImageBitmap(
                 FaviconUtils.createGenericFaviconBitmap(context, uiElementSizeInPx, null));
 
-        fetchIconFromGoogleServer(
-                context, pageUrl, largeIconBridge, iconCache, logoView::setImageBitmap);
     }
 
     /**
@@ -117,19 +82,14 @@ public class SearchEngineIconUtils {
             return;
         }
 
-        // Use a placeholder image while trying to fetch the logo.
+        // FlyWeb A1: no network for logos (Google's favicon server, t0.gstatic.com). Engines without
+        // a built-in icon keep the generic favicon.
         int uiElementSizeInPx =
                 context.getResources().getDimensionPixelSize(R.dimen.search_engine_favicon_size);
         model.set(
                 propertyKey,
                 FaviconUtils.createGenericFaviconBitmap(context, uiElementSizeInPx, null));
 
-        fetchIconFromGoogleServer(
-                context,
-                pageUrl,
-                largeIconBridge,
-                iconCache,
-                (bitmap) -> model.set(propertyKey, bitmap));
     }
 
     private static boolean getIconFromCacheOrBuiltIn(
@@ -150,50 +110,5 @@ public class SearchEngineIconUtils {
             return true;
         }
         return false;
-    }
-
-    // TODO(crbug.com/483929347): Replace this logic with the implementation from
-    // SearchEngineService.java and have SearchEngineService call this class to prevent inconsistent
-    // icons.
-    private static void fetchIconFromGoogleServer(
-            Context context,
-            GURL pageUrl,
-            LargeIconBridge largeIconBridge,
-            @Nullable Map<GURL, Bitmap> iconCache,
-            Callback<Bitmap> callback) {
-        int uiElementSizeInPx =
-                context.getResources().getDimensionPixelSize(R.dimen.search_engine_favicon_size);
-
-        LargeIconCallback onFaviconAvailable =
-                (icon, fallbackColor, isFallbackColorDefault, iconType) -> {
-                    if (icon != null) {
-                        callback.onResult(icon);
-                        if (iconCache != null) {
-                            iconCache.put(pageUrl, icon);
-                        }
-                    }
-                };
-
-        GoogleFaviconServerCallback googleServerCallback =
-                (status) -> {
-                    // Update the time the icon was last requested to avoid automatic eviction
-                    // from cache.
-                    largeIconBridge.touchIconFromGoogleServer(pageUrl);
-                    // The search engine logo will be fetched from google servers, so the actual
-                    // size of the image is controlled by LargeIconService configuration.
-                    // minSizePx=1 is used to accept logo of any size.
-                    largeIconBridge.getLargeIconForUrl(
-                            pageUrl,
-                            /* minSizePx= */ 1,
-                            /* desiredSizePx= */ uiElementSizeInPx,
-                            onFaviconAvailable);
-                };
-        // If the icon already exists in the cache no network request will be made, but the
-        // callback will be triggered nonetheless.
-        largeIconBridge.getLargeIconOrFallbackStyleFromGoogleServerSkippingLocalCache(
-                pageUrl,
-                /* shouldTrimPageUrlPath= */ true,
-                TRAFFIC_ANNOTATION,
-                googleServerCallback);
     }
 }
